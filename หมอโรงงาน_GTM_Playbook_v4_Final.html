@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🏥 หมอโรงงาน | GTM Playbook v4 Final 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1a;--bg2:#0f1628;--bg3:#131d35;
+  --a:#00d4aa;--a2:#f59e0b;--a3:#ef4444;--a4:#6366f1;
+  --t:#e8edf5;--t2:#8fa3c0;--t3:#4a6080;
+  --br:rgba(0,212,170,0.15);--card:rgba(15,22,40,0.95);
+  --glow:0 0 24px rgba(0,212,170,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-size:17px;}
+body{background:var(--bg);color:var(--t);font-family:'Sarabun',sans-serif;line-height:1.65;display:flex;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,170,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+
+/* ── SIDEBAR ── */
+.sidenav{width:205px;flex-shrink:0;background:rgba(8,12,22,.98);border-right:1px solid var(--br);display:flex;flex-direction:column;z-index:100;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,170,.15) transparent;}
+.sidenav::-webkit-scrollbar{width:3px;}
+.sidenav::-webkit-scrollbar-thumb{background:rgba(0,212,170,.2);border-radius:2px;}
+.nav-brand{padding:20px 16px 16px;border-bottom:1px solid var(--br);flex-shrink:0;}
+.nav-brand-title{font-size:15px;font-weight:800;color:var(--a);letter-spacing:.02em;}
+.nav-brand-sub{font-size:11px;color:var(--t3);margin-top:2px;}
+.nav-live{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);border-radius:100px;font-size:10px;font-weight:700;color:var(--a);margin-top:8px;}
+.nav-live::before{content:'';width:5px;height:5px;background:var(--a);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-sec-label{padding:10px 14px 4px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14.5px;font-weight:600;color:var(--t2);cursor:pointer;border-radius:8px;margin:2px 6px;transition:all .2s;border:1px solid transparent;}
+.nav-item:hover{color:var(--t);background:rgba(0,212,170,.06);}
+.nav-item.on{color:var(--a);background:rgba(0,212,170,.1);border-color:rgba(0,212,170,.22);}
+.nav-item .ico{width:20px;text-align:center;font-size:15px;flex-shrink:0;}
+.nav-hr{height:1px;background:var(--br);margin:6px 14px;}
+.nav-footer{padding:12px 14px;font-size:12px;color:var(--t3);border-top:1px solid var(--br);margin-top:auto;}
+.nav-footer strong{color:var(--a2);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+
+/* ── CONTENT ── */
+.wrap{flex:1;overflow-y:auto;position:relative;z-index:1;}
+.pg{display:none;padding:28px 26px 60px;animation:fu .3s ease;}
+.pg.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ── */
+.hero{padding:0 0 24px;border-bottom:1px solid var(--br);margin-bottom:26px;}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 14px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);border-radius:100px;font-size:11px;font-weight:700;color:var(--a);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.badge::before{content:'';width:6px;height:6px;background:var(--a);border-radius:50%;animation:pulse 2s infinite;}
+.hero h1{font-size:clamp(26px,3.5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;}
+.hero h1 em{font-style:normal;color:var(--a);}
+.hero-sub{color:var(--t2);font-size:15.5px;max-width:560px;margin-bottom:22px;}
+.stats{display:flex;gap:30px;flex-wrap:wrap;}
+.snum{font-size:27px;font-weight:800;color:var(--a);font-family:'IBM Plex Mono',monospace;display:block;}
+.slbl{font-size:10.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;}
+
+/* ── SECTION HEADER ── */
+.sh{margin-bottom:20px;}
+.stag{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--a);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.stag::after{content:'';flex:1;height:1px;background:var(--br);max-width:180px;}
+.sh h2{font-size:clamp(20px,2.5vw,30px);font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+.sh p{color:var(--t2);margin-top:6px;font-size:14.5px;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:20px;transition:border-color .3s;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--a),transparent);opacity:0;transition:opacity .3s;}
+.card:hover{border-color:rgba(0,212,170,.28);}
+.card:hover::before{opacity:1;}
+.ca{border-left:3px solid var(--a);}
+.cg{border-left:3px solid var(--a2);}
+.cr{border-left:3px solid var(--a3);}
+.cp{border-left:3px solid var(--a4);}
+.ct{font-size:14.5px;font-weight:700;color:var(--t);margin-bottom:10px;}
+.cb{font-size:14px;color:var(--t2);line-height:1.75;}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+
+/* ── TIER CARDS ── */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;}
+@media(max-width:860px){.tg{grid-template-columns:1fr}}
+.tc{background:var(--card);border:1px solid var(--br);border-radius:13px;overflow:hidden;transition:all .3s;}
+.tc:hover{border-color:rgba(0,212,170,.35);box-shadow:var(--glow);}
+.th{padding:18px 20px 14px;border-bottom:1px solid var(--br);}
+.tbg{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:9px;display:inline-block;}
+.tn{font-size:17px;font-weight:800;margin-bottom:4px;}
+.tpr{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;color:var(--a);}
+.tpr small{font-size:11px;font-weight:400;color:var(--t3);}
+.tbody{padding:16px 20px;}
+.tfeat{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px;font-size:14px;color:var(--t2);}
+.tfeat::before{content:'✓';color:var(--a);font-weight:700;flex-shrink:0;margin-top:2px;}
+.tfoo{padding:12px 20px;background:rgba(0,212,170,.04);border-top:1px solid var(--br);font-size:12px;color:var(--t3);}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;}
+.tbl th{text-align:left;padding:10px 12px;background:rgba(0,212,170,.08);color:var(--a);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--br);}
+.tbl td{padding:11px 12px;border-bottom:1px solid rgba(0,212,170,.06);color:var(--t2);vertical-align:top;}
+.tbl tr:hover td{background:rgba(0,212,170,.03);}
+.ubadge{display:inline-block;padding:2px 10px;border-radius:100px;font-size:10.5px;font-weight:700;text-transform:uppercase;}
+.uh{background:rgba(239,68,68,.14);color:#f87171;}
+.um{background:rgba(245,158,11,.14);color:#fbbf24;}
+.ug{background:rgba(99,102,241,.14);color:#a5b4fc;}
+
+/* ── TABS — fixed visibility pattern ── */
+.tabs{display:flex;gap:3px;border-bottom:1px solid var(--br);margin-bottom:22px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb2{padding:9px 16px;font-size:14px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .2s,border-color .2s;}
+.tb2:hover{color:var(--t2);}
+.tb2.on{color:var(--a);border-bottom-color:var(--a);}
+.panel{visibility:hidden;opacity:0;height:0;overflow:hidden;}
+.panel.on{visibility:visible;opacity:1;height:auto;overflow:visible;animation:fu .25s ease;}
+
+/* ── CHECKLIST ── */
+.cl{list-style:none;margin-top:12px;}
+.cl li{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(0,212,170,.06);font-size:14px;color:var(--t2);}
+.cl li:last-child{border-bottom:none;}
+.ci{width:20px;height:20px;border:1px solid rgba(0,212,170,.3);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;margin-top:2px;font-size:12px;}
+.ci:hover{background:rgba(0,212,170,.1);border-color:var(--a);}
+
+/* ── HIGHLIGHT ── */
+.hl{background:rgba(0,212,170,.06);border:1px solid rgba(0,212,170,.2);border-radius:9px;padding:13px 18px;margin:12px 0;font-size:14px;color:var(--t2);}
+.hl strong{color:var(--a);}
+.hlg{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.2);}
+.hlg strong{color:var(--a2);}
+.hlr{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.2);}
+.hlr strong{color:#f87171;}
+
+/* ── SCRIPT BOX ── */
+.sb{background:rgba(0,0,0,.42);border:1px solid var(--br);border-radius:9px;padding:16px 20px;margin:12px 0;position:relative;}
+.slbl{position:absolute;top:-9px;left:14px;background:var(--bg2);padding:2px 9px;font-size:10px;font-weight:700;color:var(--a);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--br);border-radius:3px;}
+.stext{font-size:14px;color:var(--t);line-height:1.85;font-style:italic;}
+
+/* ── MISC ── */
+.div{height:1px;background:var(--br);margin:22px 0;}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);display:block;margin-bottom:6px;}
+.stack{display:flex;flex-direction:column;gap:12px;}
+.urg{background:linear-gradient(90deg,rgba(239,68,68,.1),rgba(245,158,11,.06));border:1px solid rgba(239,68,68,.22);border-radius:10px;padding:12px 18px;margin-bottom:22px;font-size:14px;color:var(--t);}
+.urg strong{color:#fca5a5;}
+.ib{background:linear-gradient(135deg,rgba(0,212,170,.07),rgba(99,102,241,.04));border:1px solid rgba(0,212,170,.2);border-radius:12px;padding:20px 22px;margin:16px 0;}
+.ib h3{font-size:15.5px;font-weight:700;color:var(--a);margin-bottom:12px;}
+.ii{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--t2);margin-bottom:9px;}
+.innum{background:rgba(0,212,170,.14);color:var(--a);font-weight:800;font-size:11px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'IBM Plex Mono',monospace;}
+.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:20px;}
+.kc{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:16px;text-align:center;}
+.knum{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:700;color:var(--a);display:block;}
+.klbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;display:block;}
+.ktgt{font-size:12.5px;color:var(--t2);margin-top:5px;}
+.slr{display:flex;align-items:center;gap:12px;margin-bottom:11px;}
+.sll{font-size:14px;color:var(--t2);min-width:160px;}
+input[type=range]{width:100%;-webkit-appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,.08);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--a);cursor:pointer;border:2px solid var(--bg);}
+.slval{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--a);min-width:85px;text-align:right;}
+.btbar{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:16px 20px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.bttotal{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;}
+.bttotal.ok{color:var(--a);}
+.bttotal.ov{color:#f87171;}
+.balloc{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:13px;gap:2px;}
+.bseg{border-radius:3px;transition:width .3s;}
+.bleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;}
+.bli{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--t2);}
+.bdt{width:10px;height:10px;border-radius:2px;}
+.best{background:rgba(0,212,170,.06);border:1px solid rgba(0,212,170,.14);border-radius:7px;padding:11px 16px;margin-top:11px;font-size:14px;color:var(--t2);line-height:1.9;}
+.prow{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.pbtn{padding:8px 18px;border-radius:7px;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid var(--br);background:var(--card);color:var(--t2);transition:all .2s;font-family:inherit;}
+.pbtn:hover{border-color:var(--a);color:var(--a);}
+.pbtn.sel{background:rgba(0,212,170,.12);border-color:var(--a);color:var(--a);}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px;}
+.rc{background:var(--card);border:1px solid var(--br);border-radius:11px;overflow:hidden;}
+.rh{padding:12px 16px;font-size:13.5px;font-weight:700;}
+.rb{padding:12px 16px;font-size:13px;color:var(--t2);}
+.rb li{padding:5px 0;border-bottom:1px solid rgba(0,212,170,.05);display:flex;gap:5px;}
+.rb li::before{content:'→';color:var(--a);}
+.rk{padding:10px 16px;background:rgba(0,212,170,.04);border-top:1px solid var(--br);font-size:11.5px;color:var(--t3);}
+.rk strong{color:var(--a2);}
+.fn{display:flex;flex-direction:column;gap:0;margin-top:16px;align-items:center;}
+.fns{width:100%;max-width:520px;margin-bottom:3px;}
+.fnb{background:var(--card);border:1px solid var(--br);border-radius:7px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s;}
+.fnb:hover{border-color:var(--a);}
+.fnl{font-size:14px;font-weight:600;color:var(--t);}
+.fnr{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--a);font-weight:600;}
+.fna{text-align:center;color:var(--t3);font-size:13px;padding:2px 0;}
+.foot{border-top:1px solid var(--br);padding:20px;margin-top:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft{font-size:12px;color:var(--t3);}
+.fb3{font-size:12px;font-weight:700;color:var(--a);}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(0,212,170,.2);border-radius:3px}
+
+/* ── COMPETITOR KILL SHEETS ── */
+.comp-card{background:var(--card);border:1px solid var(--br);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.comp-hdr{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s;user-select:none;}
+.comp-hdr:hover{background:rgba(0,212,170,.04);}
+.comp-hdr.open{background:rgba(0,212,170,.06);border-bottom:1px solid var(--br);}
+.comp-title{display:flex;align-items:center;gap:12px;}
+.comp-name{font-size:15.5px;font-weight:700;color:var(--t);}
+.comp-arrow{color:var(--t3);transition:transform .3s;font-size:16px;}
+.comp-arrow.open{transform:rotate(180deg);}
+.comp-body{display:none;padding:18px 20px;}
+.comp-body.open{display:block;animation:fu .2s ease;}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:760px){.comp-grid{grid-template-columns:1fr}}
+.comp-sec{border-radius:9px;padding:14px 16px;}
+.comp-sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+.comp-sec-text{font-size:13.5px;color:var(--t2);line-height:1.75;}
+.kill-badge{display:inline-block;padding:3px 12px;border-radius:100px;font-size:11px;font-weight:700;background:rgba(0,212,170,.15);color:var(--a);border:1px solid rgba(0,212,170,.3);margin-bottom:8px;}
+
+/* ── PIPELINE KANBAN ── */
+.pipe-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px;}
+.ps-card{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:14px;text-align:center;}
+.ps-num{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;display:block;}
+.ps-lbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;display:block;}
+.kanban-wrap{overflow-x:auto;padding-bottom:12px;}
+.kanban{display:flex;gap:14px;min-width:920px;}
+.k-col{flex:1;min-width:165px;}
+.k-hdr{padding:12px 14px;border-radius:9px 9px 0 0;font-size:13px;font-weight:700;text-align:center;border-bottom:2px solid;}
+.k-body{background:rgba(255,255,255,.02);border:1px solid var(--br);border-top:none;border-radius:0 0 9px 9px;padding:10px;min-height:210px;}
+.k-deal{background:var(--card);border:1px solid var(--br);border-radius:8px;padding:12px 13px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.k-deal:hover{border-color:var(--a);}
+.k-dname{font-weight:700;color:var(--t);margin-bottom:4px;font-size:13.5px;}
+.k-dval{font-family:'IBM Plex Mono',monospace;color:var(--a);font-size:13px;}
+.k-dtag{font-size:11px;color:var(--t3);margin-top:4px;}
+.k-dprob{display:inline-block;padding:1px 8px;border-radius:100px;font-size:10.5px;font-weight:700;margin-top:5px;}
+
+/* ── SCQA ── */
+.scqa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;}
+@media(max-width:700px){.scqa{grid-template-columns:repeat(2,1fr)}}
+.scqa-c{border-radius:9px;padding:14px 16px;position:relative;}
+.scqa-big{font-size:22px;font-weight:800;opacity:.12;position:absolute;top:8px;right:12px;font-family:'IBM Plex Mono',monospace;}
+.scqa-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.scqa-text{font-size:13.5px;line-height:1.65;}
+
+/* ── PERSONA SELECTOR ── */
+.persona-bar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.pbtn2{padding:9px 18px;border-radius:7px;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid var(--br);background:var(--card);color:var(--t2);transition:all .25s;font-family:inherit;}
+.pbtn2:hover{border-color:var(--a);color:var(--a);}
+.pbtn2.sel{background:rgba(0,212,170,.12);border-color:var(--a);color:var(--a);}
+.pbtn2.sel-gold{background:rgba(245,158,11,.12);border-color:var(--a2);color:var(--a2);}
+.pbtn2.sel-purple{background:rgba(99,102,241,.12);border-color:var(--a4);color:var(--a4);}
+.persona-script{display:none;}
+.persona-script.on{display:block;animation:fu .3s ease;}
+
+/* ── INDUSTRY CARDS ── */
+.ind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px;}
+.ind-card{background:var(--card);border:1px solid var(--br);border-radius:9px;padding:13px 14px;cursor:pointer;transition:all .25s;}
+.ind-card:hover,.ind-card.active{border-color:var(--a);background:rgba(0,212,170,.05);}
+.ind-icon{font-size:20px;margin-bottom:5px;}
+.ind-lbl{font-size:13px;font-weight:700;color:var(--t);margin-bottom:3px;}
+.ind-hook{font-size:13px;color:var(--a);font-style:italic;display:none;margin-top:6px;line-height:1.65;}
+.ind-card.active .ind-hook{display:block;}
+.ind-sub{font-size:11px;color:var(--t3);}
+
+/* ── OBJECTION PERSONA ── */
+.obj-pbar{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;}
+.obj-pb{padding:8px 15px;border-radius:7px;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid var(--br);background:var(--card);color:var(--t2);transition:all .2s;font-family:inherit;}
+.obj-pb:hover{border-color:var(--a);}
+.obj-pb.on{background:rgba(0,212,170,.12);border-color:var(--a);color:var(--a);}
+.obj-panel{display:none;}
+.obj-panel.on{display:block;animation:fu .3s ease;}
+
+/* ── TIMELINE ── */
+.tl{position:relative;margin-top:20px;}
+.tl::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--a),rgba(0,212,170,.1));}
+.tli{display:flex;gap:18px;margin-bottom:20px;padding-left:48px;position:relative;}
+.tld{position:absolute;left:10px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--bg3);border:2px solid var(--a);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--a);font-family:'IBM Plex Mono',monospace;z-index:1;}
+.tlw{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;}
+.tlt{font-size:15px;font-weight:700;color:var(--t);margin-bottom:7px;}
+.tltags{display:flex;flex-wrap:wrap;gap:6px;}
+.tt{padding:3px 10px;background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.14);border-radius:100px;font-size:12px;color:var(--t2);}
+.ttg{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.18);color:var(--a2);}
+.ttr{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.18);color:#f87171;}
+
+/* ── BASELINE FLOW ── */
+.bf{display:flex;align-items:flex-start;position:relative;margin:14px 0;}
+.bf::before{content:'';position:absolute;top:18px;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--a),var(--a4),var(--a2));z-index:0;}
+.bf-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;}
+.bf-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:7px;border:2px solid;}
+.bf-lbl{font-size:11.5px;font-weight:700;color:var(--t);margin-bottom:2px;}
+.bf-desc{font-size:10.5px;color:var(--t3);line-height:1.5;padding:0 3px;}
+
+/* ── ROI CALCULATOR ── */
+.roi-calc{background:var(--card);border:1px solid var(--br);border-radius:13px;overflow:hidden;}
+.roi-hdr{padding:16px 20px;background:linear-gradient(135deg,rgba(0,212,170,.09),rgba(99,102,241,.05));border-bottom:1px solid var(--br);}
+.roi-body{padding:20px;}
+.roi-row{display:flex;align-items:center;gap:12px;margin-bottom:13px;flex-wrap:wrap;}
+.roi-lbl{font-size:13.5px;color:var(--t2);min-width:140px;}
+.roi-inp{background:rgba(255,255,255,.05);border:1px solid var(--br);border-radius:7px;padding:9px 12px;font-size:14px;color:var(--t);font-family:'IBM Plex Mono',monospace;width:155px;outline:none;transition:border-color .2s;}
+.roi-inp:focus{border-color:var(--a);}
+.roi-sel{background:rgba(15,22,40,.9);border:1px solid var(--br);border-radius:7px;padding:9px 12px;font-size:13.5px;color:var(--t);font-family:inherit;outline:none;cursor:pointer;width:205px;transition:border-color .2s;}
+.roi-sel:focus{border-color:var(--a);}
+.roi-res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+@media(max-width:580px){.roi-res{grid-template-columns:1fr}}
+.roi-rc{border-radius:9px;padding:14px;text-align:center;}
+.roi-rc.green{background:rgba(0,212,170,.06);border:1px solid rgba(0,212,170,.18);}
+.roi-rc.gold{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);}
+.roi-rc.purple{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.2);}
+.roi-num{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:700;display:block;}
+.roi-num.g{color:var(--a);}
+.roi-num.a{color:var(--a2);}
+.roi-num.p{color:#a5b4fc;}
+.roi-rlbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;display:block;}
+.roi-base{background:rgba(255,255,255,.03);border:1px solid var(--br);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--t2);line-height:1.85;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LEFT SIDEBAR ═══════════ -->
+<nav class="sidenav">
+  <div class="nav-brand">
+    <div class="nav-brand-title">🏥 หมอโรงงาน</div>
+    <div class="nav-brand-sub">GTM Playbook v4 · 2026</div>
+    <div class="nav-live">● LIVE</div>
+  </div>
+
+  <div class="nav-sec-label">ภาพรวม</div>
+  <div class="nav-item on" onclick="go('ov',this)"><span class="ico">📊</span>ภาพรวม</div>
+  <div class="nav-item" onclick="go('pr',this)"><span class="ico">📦</span>ผลิตภัณฑ์</div>
+  <div class="nav-item" onclick="go('sg',this)"><span class="ico">🎯</span>Segments</div>
+
+  <div class="nav-hr"></div>
+  <div class="nav-sec-label">การขาย</div>
+  <div class="nav-item" onclick="go('co',this)"><span class="ico">⚔️</span>คู่แข่ง</div>
+  <div class="nav-item" onclick="go('as',this)"><span class="ico">🔍</span>Assessment</div>
+  <div class="nav-item" onclick="go('sl',this)"><span class="ico">💼</span>Sales</div>
+  <div class="nav-item" onclick="go('pl',this)"><span class="ico">🚀</span>Pipeline</div>
+
+  <div class="nav-hr"></div>
+  <div class="nav-sec-label">การตลาด</div>
+  <div class="nav-item" onclick="go('mk',this)"><span class="ico">📣</span>Marketing</div>
+  <div class="nav-item" onclick="go('bg',this)"><span class="ico">💰</span>งบประมาณ</div>
+
+  <div class="nav-hr"></div>
+  <div class="nav-sec-label">ทีม</div>
+  <div class="nav-item" onclick="go('tm',this)"><span class="ico">👥</span>Team</div>
+
+  <div class="nav-footer">
+    <div style="font-size:11px;color:var(--t3);margin-bottom:4px">เป้ารายได้</div>
+    <strong>10,000,000 ฿</strong>
+    <div style="font-size:11px;color:var(--t3);margin-top:2px">10 เดือน · ทีม 7 คน</div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<div class="wrap">
+
+<!-- ── OVERVIEW ── -->
+<div class="pg on" id="ov">
+  <div class="hero">
+    <div class="badge">GTM Playbook v4 · March 2026</div>
+    <h1>แผนพิชิตตลาด<br><em>โรงงาน SME ไทย</em></h1>
+    <p class="hero-sub">คู่มือปฏิบัติการทีม Sales &amp; Marketing — เป้า 10M THB ใน 10 เดือน ผ่าน 3 product lines</p>
+    <div class="stats">
+      <div><span class="snum">10M</span><span class="slbl">เป้ารายได้ (THB)</span></div>
+      <div><span class="snum">350+</span><span class="slbl">Freemium Users</span></div>
+      <div><span class="snum">4.4B</span><span class="slbl">SAM (THB)</span></div>
+      <div><span class="snum">34.9%</span><span class="slbl">สัดส่วน SME/GDP</span></div>
+    </div>
+  </div>
+  <div class="urg">⚡ <strong>Perfect Storm 2026:</strong> ค่าไฟ Ft อาจพุ่งถึง 4.59 บาท/หน่วย · CBAM มีผลแล้ว · Climate Act บังคับปี 2027 · สินค้าจีนทะลักดัมพ์ราคา 20–40% · SME ต้องลดต้นทุนหรือตาย</div>
+  <div class="sh"><div class="stag">Strategic Context</div><h2>3 ปัญหาหลักที่ต้องแก้ทันที</h2></div>
+  <div class="g3">
+    <div class="card cr"><div class="ct">🚨 Awareness ต่ำมาก</div><div class="cb">ลูกค้า SME ไม่รู้จัก Smart Value / NGR AIoT / EMOS — ต้องสร้างด้วย Pain-first Messaging ก่อน Feature</div></div>
+    <div class="card cg"><div class="ct">⚡ Product Ladder ต้องชัด</div><div class="cb">Smart Value (เริ่ม 120K) → NGR AIoT (350K+/ปี) → EMOS (700K+/ปี) — ต้องเห็น upgrade path วันแรก</div></div>
+    <div class="card ca"><div class="ct">🎯 Blue Ocean ยังว่างอยู่</div><div class="cb">ช่องว่างระหว่าง "ฟรี" กับ "1M+ THB" ว่างทั้งหมด — Smart Value เป็นผลิตภัณฑ์เดียวสำหรับ SME ไทย</div></div>
+  </div>
+  <div class="div"></div>
+  <div class="sh"><div class="stag">Product Architecture</div><h2>Customer Journey — 3 ขั้น</h2><p>เริ่มที่ Smart Value → upgrade สู่ NGR AIoT SaaS → NGR EMOS enterprise</p></div>
+  <div class="tg">
+    <div class="tc" style="border-color:rgba(0,212,170,.45);box-shadow:var(--glow)">
+      <div class="th" style="background:rgba(0,212,170,.05)">
+        <div class="tbg" style="background:rgba(0,212,170,.15);color:var(--a)">★ SME Entry — Quick Win</div>
+        <div class="tn" style="color:var(--a)">Smart Value Energy System</div>
+        <div class="tpr">เริ่มต้น 120,000 <small>THB (one-time)</small></div>
+      </div>
+      <div class="tbody">
+        <div class="tfeat">Bundle: Hardware + IoT Sensors + SaaS License 12 เดือน</div>
+        <div class="tfeat">Transparent &amp; Fair Energy Baseline (IPMVP standard)</div>
+        <div class="tfeat">Peak Demand Intelligence — ลด Demand Charge</div>
+        <div class="tfeat">Smart Energy Summary &amp; Insight (อัตโนมัติ)</div>
+        <div class="tfeat">Alert / Recommendation จาก AI ผ่าน LINE</div>
+        <div class="tfeat">Deploy ใน 2–3 สัปดาห์ · Vendor-agnostic ไม่รื้อตู้ไฟ</div>
+      </div>
+      <div class="tfoo">🎯 ค่าไฟ 80K–500K/เดือน · DEDE Subsidy 30% · คืนทุน &lt;1 ปี</div>
+    </div>
+    <div class="tc">
+      <div class="th">
+        <div class="tbg" style="background:rgba(99,102,241,.15);color:#a5b4fc">SaaS Platform</div>
+        <div class="tn">NGR AIoT</div>
+        <div class="tpr">350,000+ <small>THB/ปี</small></div>
+      </div>
+      <div class="tbody">
+        <div class="tfeat">Predictive Maintenance — ลด Downtime 30–50%</div>
+        <div class="tfeat">AI Anomaly Detection Real-time ผ่าน LINE</div>
+        <div class="tfeat">Personalized BI Dashboard ตาม Role</div>
+        <div class="tfeat">SCADA / CPMS / BAS Integration via API</div>
+        <div class="tfeat">350+ Freemium users → natural upgrade path</div>
+      </div>
+      <div class="tfoo">🎯 โรงงาน Mid-size · โรงพยาบาล · อาคาร · 350K+/ปี</div>
+    </div>
+    <div class="tc">
+      <div class="th">
+        <div class="tbg" style="background:rgba(245,158,11,.15);color:var(--a2)">Enterprise</div>
+        <div class="tn">NGR EMOS</div>
+        <div class="tpr">700,000+ <small>THB/ปี</small></div>
+      </div>
+      <div class="tbody">
+        <div class="tfeat">EMM — Multi-site ERP &amp; BI + Group View</div>
+        <div class="tfeat">EOM — Plant Optimization + ISO 50001</div>
+        <div class="tfeat">ENERGYLAB® — No-code Digital Twin</div>
+        <div class="tfeat">ISO14064 Carbon Scope 1&amp;2 + CBAM Module</div>
+        <div class="tfeat">SOC2 Type 2 · 185+ groups · 25,000+ sites</div>
+      </div>
+      <div class="tfoo">🎯 Large · CBAM Export · Multi-site · BOI Incentive</div>
+    </div>
+  </div>
+  <div class="ib" style="margin-top:20px">
+    <h3>💡 Value Proposition — ปรัชญา "ขายตาก่อนขายผล"</h3>
+    <div class="ii"><div class="innum">1</div><div><strong style="color:var(--t)">Sell Visibility Before Savings</strong> — ให้ลูกค้า "เห็น" ต้นทุนแฝงในโรงงานก่อน แล้ว savings จะตามมาเอง</div></div>
+    <div class="ii"><div class="innum">2</div><div><strong style="color:var(--t)">ป้องกันสายการผลิตหยุด</strong> — Downtime 1 ชั่วโมง มูลค่ามากกว่าค่าไฟโซลาร์ทั้งปี</div></div>
+    <div class="ii"><div class="innum">3</div><div><strong style="color:var(--t)">Compliance Ready ก่อนคู่แข่ง</strong> — CBAM, Climate Act, ISO 50001 — โรงงานที่พร้อมก่อนได้เปรียบการต่อ contract</div></div>
+    <div class="ii"><div class="innum">4</div><div><strong style="color:var(--t)">Green Finance ลด Payback</strong> — DEDE 30% + SME D Bank 3%/ปี (สูงสุด 30M) + BOI CIT 3 ปี 50%</div></div>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ── -->
+<div class="pg" id="pr">
+  <div class="sh"><div class="stag">Product Details</div><h2>รายละเอียดผลิตภัณฑ์ 3 Lines</h2></div>
+  <div class="tabs"><button class="tb2 on" onclick="tab('pr','sv',this)">Smart Value</button><button class="tb2" onclick="tab('pr','aiot',this)">NGR AIoT</button><button class="tb2" onclick="tab('pr','emos',this)">NGR EMOS</button></div>
+  <div class="panel on" id="pr-sv">
+    <div class="g2">
+      <div class="card" style="border-color:rgba(0,212,170,.45)">
+        <div class="ct" style="color:var(--a)">🏆 Smart Value — เริ่มต้น 120,000 THB (one-time)</div>
+        <ul class="cl">
+          <li><div class="ci"></div>IoT Gateway + Smart Meter industrial grade</li>
+          <li><div class="ci"></div>SaaS License 12 เดือน</li>
+          <li><div class="ci"></div>Transparent &amp; Fair Energy Baseline (IPMVP)</li>
+          <li><div class="ci"></div>Peak Demand Intelligence — ลด Demand Charge</li>
+          <li><div class="ci"></div>Smart Energy Summary &amp; Insight รายวัน/สัปดาห์</li>
+          <li><div class="ci"></div>Insight Report Generation (อัตโนมัติ)</li>
+          <li><div class="ci"></div>Alert / Recommendation จาก AI ผ่าน LINE</li>
+          <li><div class="ci"></div>System Maintenance 1 ปี + Digital Assessment ก่อนติดตั้ง</li>
+        </ul>
+        <div class="hl" style="margin-top:12px"><strong>Deploy:</strong> 2–3 สัปดาห์ · Vendor-agnostic · ไม่รื้อตู้ไฟหลัก</div>
+      </div>
+      <div class="stack">
+        <div class="card ca">
+          <div class="ct">💰 ROI Table (Savings 2–5%)</div>
+          <table style="width:100%;font-size:13.5px;color:var(--t2)">
+            <tr style="border-bottom:1px solid var(--br)"><td style="padding:6px 3px">100K/เดือน · 2%</td><td style="color:var(--a);text-align:right">คืนทุน 60 เดือน</td></tr>
+            <tr style="border-bottom:1px solid var(--br)"><td style="padding:6px 3px">300K/เดือน · 5%</td><td style="color:var(--a);text-align:right">คืนทุน 8 เดือน</td></tr>
+            <tr><td style="padding:6px 3px">500K/เดือน · 5%</td><td style="color:var(--a);text-align:right">คืนทุน 5 เดือน</td></tr>
+          </table>
+          <div style="margin-top:8px;font-size:11px;color:var(--t3)">*savings 2–5% ขึ้นกับ baseline และ behavior ทีม</div>
+        </div>
+        <div class="hl hlg"><strong>Green Finance:</strong> DEDE 30% = ~84K THB · SME D Bank 3%/ปี · BOI CIT 3 ปี 50%</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="pr-aiot">
+    <div class="g2">
+      <div class="card cp">
+        <div class="ct">⚡ NGR AIoT — Operational Intelligence (≥350K/ปี)</div>
+        <ul class="cl">
+          <li><div class="ci"></div><strong style="color:var(--t)">Predictive Maintenance:</strong> ลด Unplanned Downtime 30–50%</li>
+          <li><div class="ci"></div>AI Anomaly Detection Real-time ผ่าน LINE</li>
+          <li><div class="ci"></div>Personalized BI Dashboard ตาม Role (ผู้บริหาร/วิศวกร/QA)</li>
+          <li><div class="ci"></div>SCADA/CPMS/BAS Integration via API</li>
+          <li><div class="ci"></div>Analytic Automation — ไม่ต้องมีทีม Data Scientist</li>
+        </ul>
+        <div class="hl" style="margin-top:12px"><strong>Case:</strong> Chiller Plant โรงพยาบาล → 800K บาท/ปี (+15%) · Drug Storage → JCI compliant</div>
+      </div>
+      <div class="stack">
+        <div class="card ca"><div class="ct">🔄 Freemium → AIoT Upsell</div><div class="cb" style="font-size:13.5px">① แสดง insight ที่ freemium ทำไม่ได้<br>② Demo "AI บอกว่าต้องแก้อะไร"<br>③ ทดลอง 30 วัน Pro features<br><br><span style="color:var(--a);font-family:'IBM Plex Mono',monospace">350 × 30% × 350K = 36.75M ARR</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="pr-emos">
+    <div class="g2">
+      <div class="card cg">
+        <div class="ct">🏭 NGR EMOS — Powered by METRON (≥700K/ปี)</div>
+        <ul class="cl">
+          <li><div class="ci"></div><strong style="color:var(--t)">EMM:</strong> Multi-site ERP &amp; BI · Group Consolidation · CO₂ Reporting</li>
+          <li><div class="ci"></div><strong style="color:var(--t)">EOM:</strong> Plant Optimization · ISO 50001 · Drift Detection</li>
+          <li><div class="ci"></div><strong style="color:var(--t)">ENERGYLAB®:</strong> No-code Digital Twin · AI Sequencing</li>
+          <li><div class="ci"></div>ISO14064 Carbon Scope 1&amp;2 + CBAM Module</li>
+          <li><div class="ci"></div>SOC2 Type 2 · 185+ groups · 25,000+ sites global</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="card"><div class="ct">📋 5-Step Sales Process</div><div class="cb" style="font-size:13.5px;line-height:2.1">1️⃣ Discovery Meeting — 30–60 นาที<br>2️⃣ Exploration &amp; Demo — ทีมผู้มีส่วนได้เสีย<br>3️⃣ Digital Assessment — PTT Index<br>4️⃣ Offer Meeting — Custom + สัญญา<br>5️⃣ Implementation — 9 sessions × 2 ชม.</div></div>
+        <div class="hl hlg"><strong>Global Ref:</strong> Danone 140 sites · ArcelorMittal €340K/ปี · F&B Cooling -7% ใน 4 เดือน</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SEGMENTS ── -->
+<div class="pg" id="sg">
+  <div class="sh"><div class="stag">Target Segments</div><h2>ลูกค้าเป้าหมาย — จัดลำดับตาม Urgency</h2><p>Week 1–6: โฟกัส Segment 01–03 เท่านั้น</p></div>
+  <div class="ib">
+    <h3>🎯 Ideal Customer Profile (ICP)</h3>
+    <div class="g3" style="margin-top:0;gap:12px">
+      <div style="font-size:14px;color:var(--t2)"><strong style="color:var(--a)">Sweet Spot</strong><br>ค่าไฟ 150K–500K/เดือน · Owner ตัดสินใจเอง · Gen 2 ใส่ใจ ESG</div>
+      <div style="font-size:14px;color:var(--t2)"><strong style="color:var(--a)">Pain Points</strong><br>ค่าไฟขึ้นแต่ไม่รู้แก้ที่ไหน · เคยซื้อระบบแล้วไม่ได้ใช้ · ลูกค้าใหญ่ถาม Carbon</div>
+      <div style="font-size:14px;color:var(--t2)"><strong style="color:var(--a)">Buy Signals</strong><br>ค่าไฟขึ้น &gt;10% YoY · Expand กำลังผลิต · ได้ยิน CBAM · คู่แข่งเริ่มทำ Digital</div>
+    </div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Segment</th><th>Urgency</th><th>Product</th><th>Pain Hook</th><th>Micro-Hook</th><th>Deal</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--a);font-weight:700;font-family:'IBM Plex Mono',monospace">01</td><td><strong>Freemium 350+</strong></td><td><span class="ubadge uh">🔥 เร่งด่วน</span></td><td style="color:var(--a)">NGR AIoT</td><td>มีข้อมูลแต่ไม่มี insight</td><td>"AI บอกว่าต้องแก้อะไร?"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a)">350K/ปี</td></tr>
+      <tr><td style="color:var(--a);font-weight:700;font-family:'IBM Plex Mono',monospace">02</td><td><strong>Cold Storage</strong></td><td><span class="ubadge uh">🔥 เร่งด่วน</span></td><td style="color:var(--a)">Smart Value</td><td>Chiller กิน 40–60% ของบิล</td><td>"AI ปรับ Floating Suction Pressure ลด 15–30%"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a)">120K+</td></tr>
+      <tr><td style="color:var(--a);font-weight:700;font-family:'IBM Plex Mono',monospace">03</td><td><strong>Air Compressor</strong></td><td><span class="ubadge uh">🔥 เร่งด่วน</span></td><td style="color:var(--a)">Smart Value</td><td>รั่ว 6.4mm = สูญ 400K/ปี!</td><td>"ปั๊มลมคือสาธารณูปโภคที่ 4 กินไฟสุด"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a)">120K+</td></tr>
+      <tr><td style="color:var(--a2);font-weight:700;font-family:'IBM Plex Mono',monospace">04</td><td><strong>โรงพยาบาล (JCI)</strong></td><td><span class="ubadge um">⚡ สำคัญ</span></td><td style="color:#a5b4fc">NGR AIoT</td><td>มี CPMS แต่ไม่ได้ใช้ตัดสินใจ</td><td>"800K/ปี จาก Chiller + JCI report อัตโนมัติ"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a2)">500K/ปี</td></tr>
+      <tr><td style="color:var(--a2);font-weight:700;font-family:'IBM Plex Mono',monospace">05</td><td><strong>ส่งออกยุโรป (CBAM)</strong></td><td><span class="ubadge um">⚡ สำคัญ</span></td><td style="color:var(--a2)">NGR EMOS</td><td>ไม่มี Carbon data verified</td><td>"ทุก ton CO₂ ไม่ verified = ต้นทุนเพิ่มทุกชิ้น"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a2)">700K/ปี</td></tr>
+      <tr><td style="color:var(--a4);font-weight:700;font-family:'IBM Plex Mono',monospace">06</td><td><strong>Corporate / Group</strong></td><td><span class="ubadge ug">📈 Growth</span></td><td style="color:var(--a2)">EMOS+AIoT</td><td>Multi-site · Net-Zero target</td><td>"ระบบเดียว monitor ทุกโรงงาน Carbon board พร้อม"</td><td style="font-family:'IBM Plex Mono',monospace;color:var(--a2)">1M+/ปี</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── COMPETITOR KILL SHEETS ── -->
+<div class="pg" id="co">
+  <div class="sh"><div class="stag">Competitor Kill Sheets</div><h2>เจาะลึกคู่แข่ง 6 ราย + Kill Strategy</h2><p>กดเปิดแต่ละรายเพื่อดู Kill Strategy · ต้องรู้ทันคู่แข่งทุกรูปแบบ</p></div>
+  <div class="hl" style="margin-bottom:18px"><strong>หลักการ:</strong> อย่าโจมตีคู่แข่งตรงๆ — ให้ "Reframe" ให้ลูกค้าเห็นว่าคู่แข่งแก้ได้แค่ส่วนหนึ่ง แต่ NGR แก้ได้ครบกว่า</div>
+
+  <!-- 1. BANPU NEXT -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">☀️</div><div><div class="comp-name">Banpu NEXT (ex-ENGIE / Altotech)</div><div style="font-size:12px;color:var(--t3);margin-top:2px">กลุ่มทุนยักษ์ใหญ่ · Total Smart Energy Solutions</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(239,68,68,.12);color:#f87171;border-radius:100px;font-weight:700">⚠️ ระวังมากสุด</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">Solar Rooftop 0 บาท · EV Fleet · Energy Trading · ร่วมทุน Altotech AI EMS · ทุนมหาศาล · Brand แข็งแกร่งระดับภูมิภาค</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">ขายโซลูชันภาพใหญ่ระดับ Enterprise · มุ่งเน้นลดค่าไฟจากโซลาร์เป็นหลัก · ไม่ตอบโจทย์ "สุขภาพเครื่องจักร" ของโรงงาน SME</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Pivot to Machine Health</div><div class="comp-sec-text">"โซลาร์ช่วยลดค่าไฟ แต่ไม่ได้ป้องกันเครื่องจักรพัง มอเตอร์หลักไหม้เกิด Downtime 1 ชั่วโมง มูลค่าความเสียหายมากกว่าค่าไฟโซลาร์ที่ประหยัดได้ทั้งปี NGR AIoT คือแพทย์ประจำเครื่องจักร"</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SCHNEIDER -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">🌐</div><div><div class="comp-name">Schneider EcoStruxure PME</div><div style="font-size:12px;color:var(--t3);margin-top:2px">กลุ่มแพลตฟอร์มระดับโลก · ISO 50001, 50002</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(239,68,68,.12);color:#f87171;border-radius:100px;font-weight:700">💸 แพงเกินไป</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">Tier 1 Global Brand น่าเชื่อถือสูงมาก · High-fidelity data · ISO 50001/50002 · รองรับอาคาร ดาต้าเซ็นเตอร์ โรงพยาบาล</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">Over-engineered สำหรับ SME · ราคาซอฟต์แวร์+ติดตั้งแพงลิบ · Vendor lock-in บังคับเปลี่ยนฮาร์ดแวร์ตู้ไฟ · ไม่มีทีมช่วยขอ DEDE</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Agility &amp; Right-Sizing</div><div class="comp-sec-text">"การซื้อ Schneider เหมือนซื้อเครื่องบินมาขับไปตลาด" NGR ติดตั้งคร่อมระบบเดิมได้เลย ไม่รื้อตู้ไฟหลัก + มีทีมช่วยขอ DEDE 30% ซึ่ง Global brand ไม่มีบริการนี้</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. EGAT ENZY -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">⚡</div><div><div class="comp-name">EGAT ENZY</div><div style="font-size:12px;color:var(--t3);margin-top:2px">กลุ่มแพลตฟอร์มรัฐวิสาหกิจ · Silver 10K/Gold 20K/เดือน</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(245,158,11,.12);color:var(--a2);border-radius:100px;font-weight:700">⚡ ระวัง SME ชอบ</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">แบรนด์ กฟผ. น่าเชื่อถือสูง · AI พยากรณ์ Peak Demand ล่วงหน้า 6 ชม. แม่นยำสูง · ราคาเข้าถึงง่าย Silver 10K/เดือน</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">แค่ Dashboard + LINE Alert · ไม่มี Predictive Maintenance · ไม่วิเคราะห์ความสั่นสะเทือน/อุณหภูมิเครื่องจักร · สัญญาผูกมัด</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Insight vs. Action</div><div class="comp-sec-text">"ENZY คือกระจกมองหลังและเรดาร์แจ้งเตือนค่าไฟ NGR AIoT คือเครื่องเอกซเรย์ที่ตรวจหาโรคร้ายของเครื่องจักรก่อนพัง — เราไม่ได้ขายแค่ Dashboard"</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SMK AUTOMATION -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">🔧</div><div><div class="comp-name">SMK Automation (V-BOX IoT)</div><div style="font-size:12px;color:var(--t3);margin-top:2px">กลุ่มผู้รับเหมาท้องถิ่น · 19 ปี · 30,000+ ราย · จ่ายครั้งเดียวจบ</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(245,158,11,.12);color:var(--a2);border-radius:100px;font-weight:700">💰 ชนราคา</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">เก๋าเกม 19 ปี · PLC/SCADA ชำนาญ · "จ่ายครั้งเดียวจบ" ดึงดูด SME · ติดตั้งแล้วกว่า 30,000 ราย</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">ขายฮาร์ดแวร์ · ไม่มี Machine Learning · ระบบไม่ update ตัวเองได้ · ไม่มี ESG/Carbon reporting · ไม่รองรับ CBAM</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Static Tool vs. Evolving AI</div><div class="comp-sec-text">"ซื้อระบบจ่ายจบครั้งเดียว เหมือนซื้อคอมพิวเตอร์ที่ update ซอฟต์แวร์ไม่ได้" Subscription NGR = จ้างทีมวิศวกร+AI เฝ้าโรงงาน 24 ชม. พร้อม Carbon data อัปเดตตาม CBAM ตลอดเวลา</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. AVEVA -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">🏭</div><div><div class="comp-name">AVEVA PI Vision</div><div style="font-size:12px;color:var(--t3);margin-top:2px">กลุ่มซอฟต์แวร์อุตสาหกรรมหนัก · 75% Oil &amp; Gas โลก</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(99,102,241,.12);color:#a5b4fc;border-radius:100px;font-weight:700">🏭 Enterprise Only</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">Data Management ระดับ Enterprise · Real-time Dashboard ซับซ้อนมาก · ใช้ใน 75% บริษัทน้ำมัน/ก๊าซทั่วโลก</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">ต้องใช้โครงสร้าง IT/OT ขนาดใหญ่ · ต้องมี System Integrator เฉพาะทาง · ต้องมีทีม Data Scientist · ราคาระดับ Enterprise</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Simplicity &amp; Fast ROI</div><div class="comp-sec-text">AVEVA ต้องใช้ทีม Data Scientist ดึงคุณค่า NGR ย่อยข้อมูลให้ผู้บริหาร SME ดูแล้วตัดสินใจได้ทันที โดยไม่ต้องมีทีม IT ขนาดใหญ่มาดูแล</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ALTOTECH -->
+  <div class="comp-card">
+    <div class="comp-hdr" onclick="toggleComp(this)">
+      <div class="comp-title"><div style="font-size:22px">🤖</div><div><div class="comp-name">Altotech — Alto CERO</div><div style="font-size:12px;color:var(--t3);margin-top:2px">AI สตาร์ทอัพไทย · HVAC/Chiller Self-Driving · ประหยัด 40% · คืนทุน &lt;3 ปี</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;padding:3px 10px;background:rgba(0,212,170,.12);color:var(--a);border-radius:100px;font-weight:700">❄️ แข็งด้าน HVAC</span><div class="comp-arrow">▼</div></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-grid">
+        <div class="comp-sec" style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)"><div class="comp-sec-title" style="color:var(--a)">✅ จุดแข็ง</div><div class="comp-sec-text">AI Algorithm แข็งแกร่งมาก · Self-Driving HVAC/Chiller · ประหยัดถึง 40% · คืนทุน &lt;3 ปี · นิยมในอาคาร โรงแรม โรงพยาบาล</div></div>
+        <div class="comp-sec" style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15)"><div class="comp-sec-title" style="color:#f87171">⚠️ จุดอ่อน</div><div class="comp-sec-text">เน้น Air-side &amp; Water-side (ระบบแอร์/ชิลเลอร์) เหมาะ Commercial Building มากกว่า สำหรับโรงงาน หัวใจคือมอเตอร์/ปั๊มลม ไม่ใช่แอร์</div></div>
+        <div class="comp-sec" style="background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2)"><div class="kill-badge">🎯 Kill: Core Production vs. Comfort</div><div class="comp-sec-text">"แอร์เสียพนักงานแค่ร้อน แต่ถ้าปั๊มลมหรือมอเตอร์เมนเสีย โรงงานหยุดผลิตทันที" NGR ถูกออกแบบมาปกป้อง Core Production Assets ไม่ใช่แค่ระบบทำความเย็น</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="g2">
+    <div class="card ca">
+      <div class="ct">✅ ช่องว่างที่เราชนะทุกคู่แข่ง</div>
+      <div style="font-size:14px;display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <span style="display:block;padding:5px 13px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:6px;color:var(--a)">💰 SME pricing เริ่ม 120K (คู่แข่งเริ่ม 700K–1M+)</span>
+        <span style="display:block;padding:5px 13px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:6px;color:var(--a)">🇹🇭 Thai-first UX + LINE OA native + ทีมช่วยขอ DEDE</span>
+        <span style="display:block;padding:5px 13px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:6px;color:var(--a)">🔧 Vendor-agnostic — ติดตั้งคร่อมระบบเดิมได้ ไม่รื้อตู้ไฟ</span>
+        <span style="display:block;padding:5px 13px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:6px;color:var(--a)">📊 IPMVP Baseline — savings verified มาตรฐานสากล</span>
+        <span style="display:block;padding:5px 13px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:6px;color:var(--a)">🌐 METRON SOC2 Type 2 · 25,000+ sites global</span>
+      </div>
+    </div>
+    <div class="card cr">
+      <div class="ct">⚠️ ต้องไม่ Over-promise เด็ดขาด</div>
+      <div style="font-size:14px;color:var(--t2);margin-top:8px;line-height:2.1">
+        ❌ Deploy 1 วัน → <strong style="color:var(--t)">ต้องบอก 2–3 สัปดาห์</strong><br>
+        ❌ การันตี savings เลข fix → <strong style="color:var(--t)">บอก 2–5% ขึ้นกับ baseline</strong><br>
+        ❌ ใช้ชื่อ BODA → <strong style="color:var(--t)">ใช้ NGR AIoT เท่านั้น</strong><br>
+        ❌ Platform License → <strong style="color:var(--t)">ใช้ SaaS License</strong><br>
+        ✅ ทำ Free Assessment ก่อนเสนอราคาทุกครั้ง
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ASSESSMENT ── -->
+<div class="pg" id="as">
+  <div class="sh"><div class="stag">Lead Gen Engine</div><h2>Digital Assessment ฟรี — หัวใจ Funnel</h2><p>"นัดหมอโรงงานตรวจฟรี" — entry point ที่ต่ำที่สุดและได้ผลที่สุด</p></div>
+  <div class="g2">
+    <div class="stack">
+      <div class="card ca"><div class="ct">🎯 ทำไม Free Assessment สำคัญ</div><div class="cb">ลูกค้า SME ตัดสินใจจาก <strong style="color:var(--t)">ความไว้ใจ</strong> ก่อน ROI — Assessment = "หมอโรงงานมาช่วย ไม่ใช่มาขาย"<div style="margin-top:10px;padding:10px;background:rgba(0,212,170,.08);border-radius:6px;font-size:13.5px">💡 <strong>Cost of Inaction:</strong> Peak Demand แฝงและปั๊มลมรั่ว ดูดเงินทิ้งเดือนละหลายหมื่น การไม่ลงทุนวันนี้ = ยอมจ่ายให้การไฟฟ้าทุกเดือนฟรีๆ</div></div></div>
+      <div class="card cg"><div class="ct">📱 Assessment Flow (LINE · 3 นาที)</div><ol style="list-style:decimal;padding-left:16px;font-size:14px;color:var(--t2);line-height:2.3"><li>ค่าไฟฟ้าเดือนละเท่าไหร่?</li><li>ประเภทโรงงาน/อุตสาหกรรม</li><li>กี่กะ/วัน? มี monitoring ไหม?</li><li>อุปกรณ์หลักที่ใช้ไฟเยอะ</li><li>มี SCADA/BAS/CPMS ไหม?</li><li>คุณคือใครในองค์กร?</li></ol><div class="hl" style="margin-top:10px"><strong>Output ทันที:</strong> "ประหยัดได้ XX,XXX–XX,XXX บาท/เดือน" → แสดงก่อนขอ contact</div></div>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="ct">📊 Funnel Metrics</div><div class="fn"><div class="fns"><div class="fnb" style="background:rgba(0,212,170,.08)"><span class="fnl">Lead เข้า</span><span class="fnr">100%</span></div></div><div class="fna">↓</div><div class="fns"><div class="fnb"><span class="fnl">Assessment ครบ</span><span class="fnr">30–40%</span></div></div><div class="fna">↓</div><div class="fns"><div class="fnb"><span class="fnl">โทรคุย / นัดพบ</span><span class="fnr">15–25%</span></div></div><div class="fna">↓</div><div class="fns"><div class="fnb"><span class="fnl">Site Visit</span><span class="fnr">30–50%</span></div></div><div class="fna">↓</div><div class="fns"><div class="fnb" style="background:rgba(0,212,170,.08)"><span class="fnl">ปิดการขาย</span><span class="fnr" style="color:var(--a2)">20–35%</span></div></div></div></div>
+      <div class="card"><div class="ct">🔢 Lead Scoring</div><table class="tbl" style="margin-top:0;font-size:13.5px"><tr><th>เงื่อนไข</th><th>Priority</th><th>Action</th></tr><tr><td>ค่าไฟ ≥200K + 2+ กะ + ไม่มี monitoring</td><td><span class="ubadge uh">Tier 1</span></td><td>โทร 30 นาที</td></tr><tr><td>ค่าไฟ 100–200K</td><td><span class="ubadge um">Tier 2</span></td><td>โทร 24 ชม.</td></tr><tr><td>ค่าไฟ &lt;100K</td><td><span class="ubadge ug">Nurture</span></td><td>LINE 4 สัปดาห์</td></tr></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SALES ── -->
+<div class="pg" id="sl">
+  <div class="sh"><div class="stag">Sales Execution v4</div><h2>Sales Framework — SCQA + SPIN + Persona</h2><p>ปรัชญา: "ขายตาก่อนขายผล" (Sell Visibility Before Savings)</p></div>
+  <div class="ib">
+    <h3>🧠 Expert Mindset — นักขาย EMS 10+ ปี</h3>
+    <div class="ii"><div class="innum">1</div><div><strong style="color:var(--t)">ขายตาก่อนขายผล</strong> — ลูกค้าไม่เชื่อตัวเลขที่ยังไม่เกิด ขาย "ตา" ก่อน แล้วค่อยขาย "ผล"</div></div>
+    <div class="ii"><div class="innum">2</div><div><strong style="color:var(--t)">Gen 1: เน้น Payback + ป้องกันความสูญเสีย · Gen 2: เน้น AI Dashboard + ESG + Innovation</strong></div></div>
+    <div class="ii"><div class="innum">3</div><div><strong style="color:var(--t)">โรงงานข้างๆ = Closer ที่ดีที่สุด</strong> — Peer Reference ปิดได้มากกว่า 10 slides</div></div>
+    <div class="ii"><div class="innum">4</div><div><strong style="color:var(--t)">Site Visit = Commitment Signal</strong> — ลูกค้าที่ยอมให้เข้า site มีโอกาสปิด 3× ออก Assessment Report ก่อนกลับทุกครั้ง</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tb2 on" onclick="tab('sl','scqa',this)">SCQA Framework</button>
+    <button class="tb2" onclick="tab('sl','cold',this)">Cold Outreach</button>
+    <button class="tb2" onclick="tab('sl','demo',this)">Demo + ROI Calc</button>
+    <button class="tb2" onclick="tab('sl','close',this)">ปิดการขาย</button>
+    <button class="tb2" onclick="tab('sl','obj',this)">Objections</button>
+  </div>
+
+  <!-- SCQA -->
+  <div class="panel on" id="sl-scqa">
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">SCQA Storytelling Flow</h2><p>เรียงลำดับ S→C→Q→A ทุกครั้ง ก่อน Feature และ Price เสมอ</p></div>
+    <div class="scqa">
+      <div class="scqa-c" style="background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2)"><div class="scqa-big" style="color:var(--a)">S</div><div class="scqa-title" style="color:var(--a)">Situation</div><div class="scqa-text" style="color:var(--t2)">"โรงงานของคุณจ่ายค่าไฟ <strong style="color:var(--t)">X บาท/เดือน</strong> เพื่อผลิตสินค้าออกมา"</div></div>
+      <div class="scqa-c" style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2)"><div class="scqa-big" style="color:var(--a3)">C</div><div class="scqa-title" style="color:#f87171">Complication</div><div class="scqa-text" style="color:var(--t2)">"แต่ <strong style="color:var(--t)">ไม่รู้ว่าหายไปที่ไหน</strong> — ปั๊มลมรั่ว? Peak Demand แฝง? เครื่องกำลังจะพัง?"</div></div>
+      <div class="scqa-c" style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)"><div class="scqa-big" style="color:var(--a2)">Q</div><div class="scqa-title" style="color:var(--a2)">Question</div><div class="scqa-text" style="color:var(--t2)">"ถ้าหายไป <strong style="color:var(--t)">5% ทุกเดือน</strong> — ใน 1 ปีเป็นเงินเท่าไหร่? คุ้มไหมถ้าจะรู้?"</div></div>
+      <div class="scqa-c" style="background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2)"><div class="scqa-big" style="color:var(--a4)">A</div><div class="scqa-title" style="color:#a5b4fc">Answer</div><div class="scqa-text" style="color:var(--t2)">"Smart Value ให้คุณ<strong style="color:var(--t)">เห็นและจัดการได้</strong> ใน 2–3 สัปดาห์ เริ่มต้น 120,000 บาท"</div></div>
+    </div>
+    <div class="div"></div>
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">SPIN Demo Questions</h2><p>ถามตามลำดับนี้ก่อน present product เสมอ</p></div>
+    <div class="g2">
+      <div class="card" style="border-left:3px solid var(--a)"><div class="ct" style="color:var(--a)">S — Situation</div><div class="cb" style="font-size:14px">"ระบบ monitoring ปัจจุบันใช้อะไรครับ?"<br>"Peak Demand เดือนที่แล้วเป็นเท่าไหร่?"<br>"สายการผลิตมีกี่กะ?"</div></div>
+      <div class="card" style="border-left:3px solid var(--a3)"><div class="ct" style="color:#f87171">P — Problem</div><div class="cb" style="font-size:14px">"Peak Demand สูงกว่าเฉลี่ยเดือนที่แล้วเพราะอะไร?"<br>"มีครั้งไหนค่าไฟสูงมากโดยไม่รู้ทำไม?"</div></div>
+      <div class="card" style="border-left:3px solid var(--a2)"><div class="ct" style="color:var(--a2)">I — Implication</div><div class="cb" style="font-size:14px">"ถ้า Compressor พังตอนสายการผลิต — cost เท่าไหร่?"<br>"Downtime 1 วัน เสียหายประมาณเท่าไหร่?"</div></div>
+      <div class="card" style="border-left:3px solid var(--a4)"><div class="ct" style="color:#a5b4fc">N — Need-payoff</div><div class="cb" style="font-size:14px">"ถ้ารู้ล่วงหน้า 3 วันก่อนพัง — จะเปลี่ยนอะไรได้บ้าง?"<br>"ถ้าเห็น real-time ว่าค่าไฟหายที่ไหน — จัดการได้เร็วแค่ไหน?"</div></div>
+    </div>
+  </div>
+
+  <!-- COLD OUTREACH + PERSONA -->
+  <div class="panel" id="sl-cold">
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">เลือก Persona ก่อน Pitch</h2><p>script เปลี่ยนตามคนที่คุย — อย่า pitch แบบเดียวกับทุกคน</p></div>
+    <div class="persona-bar">
+      <button class="pbtn2" id="pb-owner" onclick="setPer('owner')">👔 Owner / CFO (Gen 1)</button>
+      <button class="pbtn2" id="pb-gen2" onclick="setPer('gen2')">💡 ผู้สืบทอด (Gen 2)</button>
+      <button class="pbtn2" id="pb-plant" onclick="setPer('plant')">🔧 Plant Manager</button>
+      <button class="pbtn2" id="pb-esg" onclick="setPer('esg')">🌿 ESG Officer</button>
+    </div>
+    <div class="persona-script" id="ps-owner">
+      <div class="hl hlg" style="margin-bottom:12px"><strong>Gen 1 Owner Focus:</strong> Payback Period · ป้องกันความสูญเสีย · ตัวเลขจับต้องได้</div>
+      <div class="sb"><div class="slbl">Opening</div><div class="stext">"ผมมาคุยเรื่องเงินครับ ไม่ใช่ technology ค่าไฟโรงงานเดือนละเท่าไหร่? ถ้า 200K+ บาท ผมมีตัวเลขที่น่าสนใจมาให้ดูครับ"</div></div>
+      <div class="sb"><div class="slbl">Cost of Inaction</div><div class="stext">"Peak Demand แฝงและปั๊มลมรั่ว ดูดเงินทิ้งเดือนละหลายหมื่น การไม่ลงทุนวันนี้ไม่ได้แปลว่าเซฟงบ — แปลว่ายอมจ่ายให้การไฟฟ้าทุกเดือนฟรีๆ"</div></div>
+      <div class="sb"><div class="slbl">ROI Close</div><div class="stext">"ระบบ 120,000 บาท คืนทุนใน 8 เดือนจาก savings 5% ถ้าคุณลงทุนเงินก้อนนี้ในหุ้น คุณจะได้ผลตอบแทน 150%/ปีได้ไหมครับ?"</div></div>
+    </div>
+    <div class="persona-script" id="ps-gen2">
+      <div class="hl" style="margin-bottom:12px;border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.06)"><strong style="color:#a5b4fc">Gen 2 Focus:</strong> AI Dashboard · Innovation · ESG/Carbon Reporting · อนาคตบริษัท</div>
+      <div class="sb"><div class="slbl">Opening</div><div class="stext">"บริษัทที่คุณจะรับสืบทอดมา ลูกค้าใน supply chain เริ่มถาม Carbon footprint แล้วครับ ระบบ AI ของเราทำ Carbon report อัตโนมัติ พร้อม Dashboard ที่ผู้บริหาร Gen 2 ชอบใช้"</div></div>
+      <div class="sb"><div class="slbl">ESG Frame</div><div class="stext">"โรงงานที่มี Digital Energy Management จะได้เปรียบในการต่อ contract กับลูกค้า tier 1 ที่เริ่มถาม Scope 3 emissions ของ supplier"</div></div>
+    </div>
+    <div class="persona-script" id="ps-plant">
+      <div class="hl" style="margin-bottom:12px;background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.3)"><strong style="color:#a5b4fc">Plant Manager Focus:</strong> ป้องกัน Downtime · Equipment Health · ไม่ขัด Process เดิม</div>
+      <div class="sb"><div class="slbl">Opening</div><div class="stext">"คุณรับผิดชอบให้สายการผลิตไม่หยุด — ผมมาช่วยเรื่องนั้นพอดีครับ ที่ผ่านมามีเครื่องพังโดยที่ไม่รู้ล่วงหน้าบ้างไหม?"</div></div>
+      <div class="sb"><div class="slbl">SCADA Objection</div><div class="stext">"SCADA เปรียบเหมือนกระจกมองหลัง มันจะเตือนก็ต่อเมื่อเครื่องพังไปแล้ว ระบบ NGR ใช้ AI เป็นกระจกมองหน้า Predictive Analytics ช่วยเห็นก่อนมอเตอร์ไหม้"</div></div>
+    </div>
+    <div class="persona-script" id="ps-esg">
+      <div class="hl" style="margin-bottom:12px;border-color:rgba(0,212,170,.4);background:rgba(0,212,170,.07)"><strong style="color:var(--a)">ESG Officer Focus:</strong> CBAM · Climate Act · ISO14064 · Carbon Data Verified</div>
+      <div class="sb"><div class="slbl">Opening</div><div class="stext">"CBAM Transitional Phase มีผลแล้วตั้งแต่ Q4 2023 ครับ ถ้าส่งออกไปยุโรป คุณต้อง report Carbon data แล้วตอนนี้ Smart Value สร้าง Baseline ที่ audit-ready ได้เลย"</div></div>
+      <div class="sb"><div class="slbl">Compliance Frame</div><div class="stext">"Climate Change Act บังคับใช้ปี 2027 โรงงานที่มี Baseline อยู่แล้วจะ comply ได้เร็วกว่า และไม่ต้องรีบวิ่งหาระบบตอนนาทีสุดท้าย"</div></div>
+    </div>
+    <div class="div"></div>
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">Industry Micro-Scripts — กดเลือกอุตสาหกรรม</h2></div>
+    <div class="ind-grid">
+      <div class="ind-card" onclick="selInd(this)"><div class="ind-icon">❄️</div><div class="ind-lbl">Cold Storage / ห้องเย็น</div><div class="ind-sub">อาหาร · เครื่องดื่ม · โลจิสติกส์</div><div class="ind-hook">"AI ปรับ Floating Suction Pressure อัตโนมัติตามสภาพอากาศจริง — หั่นค่าไฟห้องเย็นลง 15–30% ทันที โดยไม่เปลี่ยนเครื่อง"</div></div>
+      <div class="ind-card" onclick="selInd(this)"><div class="ind-icon">🔧</div><div class="ind-lbl">Air Compressor Plants</div><div class="ind-sub">Packaging · Plastic · Metal · Auto</div><div class="ind-hook">"รอยรั่วขนาด 6.4 มม. ในระบบท่อ สูบเงินโรงงานทิ้งได้กว่า 400,000 บาท/ปี! ปั๊มลมคือสาธารณูปโภคที่ 4 กินไฟเยอะที่สุด"</div></div>
+      <div class="ind-card" onclick="selInd(this)"><div class="ind-icon">🏥</div><div class="ind-lbl">โรงพยาบาล / Medical</div><div class="ind-sub">Private · JCI · HA Accredited</div><div class="ind-hook">"ยาเสียหายครั้งสุดท้ายเพราะอุณหภูมิห้องเย็น drift — คุณรู้ตอนไหน? NGR AIoT แจ้ง LINE ทันทีเมื่อ temp deviation เกิน threshold"</div></div>
+      <div class="ind-card" onclick="selInd(this)"><div class="ind-icon">🍫</div><div class="ind-lbl">Food &amp; Beverage</div><div class="ind-sub">โรงงานอาหาร · Beverage · Dairy</div><div class="ind-hook">"สายการผลิตหยุดตอนไหนบ้างที่ไม่ได้วางแผน? ลูกค้า F&B เรา off-production consumption ลด 50% หลังจากเห็น baseline ครั้งแรก"</div></div>
+    </div>
+  </div>
+
+  <!-- DEMO + ROI -->
+  <div class="panel" id="sl-demo">
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">ROI Calculator — Interactive</h2><p>ใช้ระหว่าง Demo หรือ Site Assessment กับลูกค้า — คำนวณตรงหน้าได้เลย</p></div>
+    <div class="roi-calc">
+      <div class="roi-hdr"><div class="ct" style="margin-bottom:0;font-size:15px">💰 คำนวณ ROI สำหรับลูกค้าคนนี้</div></div>
+      <div class="roi-body">
+        <div class="roi-row"><span class="roi-lbl">💡 ค่าไฟ/เดือน (THB)</span><input class="roi-inp" type="number" id="roi-bill" value="200000" oninput="calcROI()"></div>
+        <div class="roi-row"><span class="roi-lbl">🏭 อุตสาหกรรม</span><select class="roi-sel" id="roi-ind" onchange="calcROI()"><option value="4">Cold Storage / ห้องเย็น (3–5%)</option><option value="5">Air Compressor Plants (4–6%)</option><option value="3.5" selected>โรงงานทั่วไป (2–5%)</option><option value="4">Food &amp; Beverage (3–5%)</option><option value="6">โรงพยาบาล (4–8%)</option><option value="3">อาคารพาณิชย์ (2–4%)</option></select></div>
+        <div class="roi-row"><span class="roi-lbl">📦 ราคาระบบ (THB)</span><input class="roi-inp" type="number" id="roi-price" value="120000" oninput="calcROI()"></div>
+        <div class="roi-row"><span class="roi-lbl">🎁 DEDE Subsidy</span><select class="roi-sel" id="roi-dede" onchange="calcROI()"><option value="0">ไม่ใช้ Subsidy</option><option value="30" selected>ใช้ DEDE 30%</option></select></div>
+        <div class="roi-res" id="roi-results"></div>
+        <div class="roi-base" id="roi-base-explain"></div>
+      </div>
+    </div>
+    <div class="div"></div>
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">Baseline Logic (IPMVP Standard)</h2><p>อธิบายให้ลูกค้าเชื่อว่า savings วัดได้จริง ไม่ใช่ estimate ลอยๆ</p></div>
+    <div class="bf">
+      <div class="bf-step"><div class="bf-dot" style="background:rgba(0,212,170,.15);border-color:var(--a)">📊</div><div class="bf-lbl">เดือน 1–3</div><div class="bf-desc">เก็บข้อมูลพลังงาน<br>สร้าง Energy Baseline<br>(IPMVP standard)</div></div>
+      <div class="bf-step"><div class="bf-dot" style="background:rgba(99,102,241,.15);border-color:var(--a4)">⚡</div><div class="bf-lbl">เดือน 4+</div><div class="bf-desc">เปรียบ Actual<br>vs Baseline<br>real-time</div></div>
+      <div class="bf-step"><div class="bf-dot" style="background:rgba(245,158,11,.15);border-color:var(--a2)">🤖</div><div class="bf-lbl">AI Alert</div><div class="bf-desc">แจ้ง LINE ทันทีเมื่อ<br>เกิน Baseline<br>ตาม threshold</div></div>
+      <div class="bf-step"><div class="bf-dot" style="background:rgba(0,212,170,.15);border-color:var(--a)">💰</div><div class="bf-lbl">Savings Verified</div><div class="bf-desc">Savings = (Baseline<br>− Actual) × THB/kWh<br>audit-ready</div></div>
+    </div>
+    <div class="hl"><strong>Script:</strong> "Savings ที่เราบอก ไม่ใช่ตัวเลขจากอากาศ เราตั้ง Baseline จากข้อมูลโรงงานคุณจริงๆ แล้วเปรียบเทียบทุกเดือน ใครถามได้เลยว่าประหยัดได้อย่างไร"</div>
+    <div class="div"></div>
+    <div class="g2">
+      <div class="card cg"><div class="ct">🖥️ Demo Structure (30 นาที)</div><ol style="list-style:decimal;padding-left:16px;font-size:14px;color:var(--t2);line-height:2.4"><li><strong style="color:var(--t)">Pain (5'):</strong> "Compressor กินไฟเกิน 20% ทุกวันจันทร์ — คุณรู้สึกยังไง?"</li><li><strong style="color:var(--t)">Proof (10'):</strong> Before/After chart + case study industry เดียวกัน</li><li><strong style="color:var(--t)">Solution (10'):</strong> Smart Value = visibility เดียวกันที่ ≥120K</li><li><strong style="color:var(--t)">ROI (5'):</strong> ใช้ ROI Calculator ด้านบน คำนวณตรงหน้าลูกค้า</li><li><strong style="color:var(--t)">CTA:</strong> "Site Assessment ฟรีสัปดาห์หน้า 2–3 ชม."</li></ol></div>
+      <div class="card"><div class="ct">🏭 Site Assessment Checklist</div><ul class="cl"><li><div class="ci"></div>ถ่ายรูปมิเตอร์หลัก + sub-meter</li><li><div class="ci"></div>Equipment list (AC, Compressor, Chiller)</li><li><div class="ci"></div>บิลค่าไฟ 3 เดือน (ดู Peak Demand)</li><li><div class="ci"></div>Shift pattern + production schedule</li><li><div class="ci"></div>มี SCADA/BAS ไหม?</li><li><div class="ci"></div>ทำ Energy Baseline estimate ก่อนกลับ</li><li><div class="ci"></div>ออก Assessment Report ก่อนจาก</div></ul></div>
+    </div>
+  </div>
+
+  <!-- CLOSE -->
+  <div class="panel" id="sl-close">
+    <div class="g2">
+      <div class="card ca">
+        <div class="ct">🔒 Closing Scripts (4 รูปแบบ)</div>
+        <div class="sb"><div class="slbl">Free Assessment Close</div><div class="stext">"หมอโรงงานยินดีติดตั้งเซ็นเซอร์ชั่วคราวให้ดูรอยรั่วฟรี ถ้าประเมินแล้วมูลค่าที่รั่วน้อยกว่าค่าระบบ ท่านค่อยปัดตกโปรเจกต์นี้ไป แฟร์ไหมครับ?"</div></div>
+        <div class="sb"><div class="slbl">Visibility Close</div><div class="stext">"ผมไม่การันตี savings แน่นอน เพราะขึ้นกับทีมของคุณด้วย แต่รับประกันว่าคุณจะ 'เห็น' โรงงานตัวเองอย่างที่ไม่เคยเห็นมาก่อน มูลค่ากว่า 120,000 บาทมาก"</div></div>
+        <div class="sb"><div class="slbl">ROI Close</div><div class="stext">"ค่าไฟ 300K/เดือน savings 5% = 15,000 บาท/เดือน ระบบ 120K คืนทุน 8 เดือน — หลังจากนั้นกำไรล้วนๆ ทุกเดือน"</div></div>
+        <div class="sb"><div class="slbl">DEDE + Peer Reference</div><div class="stext">"DEDE 30% + ลดหย่อนภาษี 200% + SME D Bank 3%/ปี ต้นทุนจริงแค่ ~84K และโรงงาน [ชื่อ] ห่าง 5 กม. กำลังใช้งานอยู่ ขอให้เขาโทรคุยกับคุณ 10 นาทีก่อนตัดสินใจได้เลย"</div></div>
+      </div>
+      <div class="card">
+        <div class="ct">📅 Payment Options</div>
+        <table class="tbl" style="margin-top:0;font-size:13.5px">
+          <tr><th>Option</th><th>ราคา</th><th>เหมาะกับ</th></tr>
+          <tr><td>Full Payment</td><td style="color:var(--a);font-family:'IBM Plex Mono',monospace">เริ่ม 120K</td><td>Owner สภาพคล่องดี</td></tr>
+          <tr><td>10 Installments</td><td style="color:var(--a);font-family:'IBM Plex Mono',monospace">12K/เดือน+</td><td>กลัว CAPEX</td></tr>
+          <tr><td>AIoT SaaS</td><td style="color:var(--a);font-family:'IBM Plex Mono',monospace">350K/ปี</td><td>Upgrade จาก Smart Value</td></tr>
+          <tr><td>DEDE 30%</td><td style="color:var(--a2);font-family:'IBM Plex Mono',monospace">~84K+</td><td>วางแผนล่วงหน้า</td></tr>
+          <tr><td>SME D Bank</td><td style="color:var(--a2);font-family:'IBM Plex Mono',monospace">3%/ปี · สูงสุด 30M</td><td>ต้องการสินเชื่อ</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTIONS -->
+  <div class="panel" id="sl-obj">
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">Persona-Based Objection Handling</h2><p>เลือกคนที่กำลังคุยด้วย → ได้ response ที่ตรงกว่า</p></div>
+    <div class="obj-pbar">
+      <button class="obj-pb on" id="opb-all" onclick="setObj('all',this)">🎯 ทั่วไป</button>
+      <button class="obj-pb" id="opb-cfo" onclick="setObj('cfo',this)">👔 Owner/CFO</button>
+      <button class="obj-pb" id="opb-pm" onclick="setObj('pm',this)">🔧 Plant Manager</button>
+      <button class="obj-pb" id="opb-esg2" onclick="setObj('esg2',this)">🌿 ESG Officer</button>
+    </div>
+    <div class="obj-panel on" id="op-all">
+      <div class="g2">
+        <div class="stack">
+          <div class="card cr"><div class="ct">"แพง / ไม่มีงบ"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"ลองคำนวณ 'ต้นทุนของการไม่ตัดสินใจ' ครับ Peak Demand แฝงดูดเงินทิ้งเดือนละหลายหมื่น การไม่ลงทุนวันนี้ไม่ได้แปลว่าเซฟงบ แต่แปลว่ายอมจ่ายให้การไฟฟ้าทุกเดือนฟรีๆ"</div></div></div>
+          <div class="card cr"><div class="ct">"2–5% น้อยไป"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"Predictive Alert ป้องกัน Downtime ได้ 1 ครั้ง มูลค่ามากกว่าค่าไฟที่ประหยัดได้ทั้งปี บางโรงงานได้ 8–10% ขึ้นกับ baseline"</div></div></div>
+          <div class="card cr"><div class="ct">"มี SCADA อยู่แล้ว"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"SCADA คือกระจกมองหลัง มันเตือนเมื่อพังไปแล้ว NGR AIoT คือกระจกมองหน้า Predictive Analytics ช่วยเห็นก่อนมอเตอร์ไหม้"</div></div></div>
+        </div>
+        <div class="stack">
+          <div class="card cr"><div class="ct">"ไม่แน่ใจได้ผลจริงไหม"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"เราใช้มาตรฐาน IPMVP สากล Savings = (Baseline − Actual) × THB/kWh คำนวณจากข้อมูลโรงงานจริง ไม่ใช่ estimate ขอให้คุณคุยกับลูกค้าเราในอุตสาหกรรมเดียวกันก่อนได้เลยครับ"</div></div></div>
+          <div class="card cr"><div class="ct">"มีคนขาย EMS มาเยอะแล้ว"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"ระบบที่มาเสนอก่อน ให้ ROI คำนวณจากค่าไฟโรงงานคุณโดยเฉพาะได้ไหม? ผมทำ Free Assessment จริงให้ก่อน แล้วค่อยเสนอราคา"</div></div></div>
+          <div class="card cr"><div class="ct">"ขอคิดดูก่อน"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"ไม่มีปัญหา ขอฝาก 1-pager ROI จากโรงงานของคุณโดยเฉพาะ และนัดโทรสั้นๆ วันศุกร์ 10 โมงได้ไหมครับ?"</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="obj-panel" id="op-cfo">
+      <div class="g2">
+        <div class="stack">
+          <div class="card cg"><div class="ct">👔 "ROI ไม่ชัด ไม่อยากเสี่ยง"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"เราทำ Free Assessment ก่อน แล้วออก report ว่าโรงงานของคุณน่าจะประหยัดได้เท่าไหร่ จาก Baseline จริง ไม่ใช่ estimate ค่อยตัดสินใจ"</div></div></div>
+          <div class="card cg"><div class="ct">👔 "CAPEX ไม่อยู่ใน Budget"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"แบ่งเป็น OPEX ได้ครับ 12,000 บาท/เดือน 10 เดือน หรือใช้ SME D Bank 3%/ปี + DEDE 30% เหลือจ่ายจริงแค่ 84K"</div></div></div>
+        </div>
+        <div class="stack">
+          <div class="card cg"><div class="ct">👔 "เอาเงินไปลงทุนอย่างอื่นดีกว่า"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"savings 5% จาก 300K = 15,000 บาท/เดือน ROI คือ 150%/ปี บน 120K ที่ลงทุน มี asset ไหนให้ผลตอบแทนขนาดนั้นบ้างครับ?"</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="obj-panel" id="op-pm">
+      <div class="g2">
+        <div class="stack">
+          <div class="card cp"><div class="ct">🔧 "ทีมไม่มีเวลาดูระบบ"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"Insight Report ออกอัตโนมัติทุกสัปดาห์ Alert ส่งผ่าน LINE ทีมคุณรับข้อมูลได้เลยโดยไม่ต้องนั่งดู dashboard ตลอดเวลา"</div></div></div>
+          <div class="card cp"><div class="ct">🔧 "กลัวหยุดผลิตตอนติดตั้ง"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"ติดตั้ง Hardware 1 วัน ทำตอนหยุดสาย weekend ได้เลย ไม่กระทบการผลิตเลย เราไม่ได้แตะ control system ครับ"</div></div></div>
+        </div>
+        <div class="stack">
+          <div class="card cp"><div class="ct">🔧 "ระบบเก่าพังแล้วต้องรับผิดไหม"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"เราไม่ได้แตะ control system ครับ เราแค่อ่านข้อมูล Vendor-agnostic 100% ถ้าระบบเก่าพัง เราจะแจ้งคุณก่อนเกิดจริงผ่าน Predictive Alert"</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="obj-panel" id="op-esg2">
+      <div class="g2">
+        <div class="stack">
+          <div class="card ca"><div class="ct">🌿 "ยังไม่โดน CBAM จริงๆ"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"CBAM Transitional Phase มีผลแล้วตั้งแต่ Q4 2023 ครับ ถ้าส่งออกไปยุโรป คุณต้อง report Carbon data แล้วตอนนี้ ไม่มีระบบ verified ต้นทุน compliance จะสูงกว่ามาก"</div></div></div>
+          <div class="card ca"><div class="ct">🌿 "มี Excel tracking อยู่แล้ว"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"Excel ใช้ ISO14064 audit-ready ได้ไหมครับ? Carbon Accounting ที่ auditor ยอมรับต้องมี automated data trail ที่ตรวจสอบได้ ไม่ใช่ manual entry"</div></div></div>
+        </div>
+        <div class="stack">
+          <div class="card ca"><div class="ct">🌿 "Climate Act ยังไม่บังคับ"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"บังคับปี 2027 ครับ แต่ Baseline ต้องเก็บล่วงหน้า 1–2 ปีก่อน audit ถ้าเริ่มตอนนี้ = พร้อมพอดี ถ้ารอ 2026 = รีบ และแพงกว่า"</div></div></div>
+          <div class="card ca"><div class="ct">🌿 "ลูกค้าเรายังไม่ถามเรื่อง Carbon"</div><div class="sb" style="margin:8px 0 0"><div class="stext">"ลูกค้าใน supply chain ยุโรปและ Japan เริ่มถามแล้วครับ โรงงานที่มี Carbon data พร้อมจะได้เปรียบในการต่อ contract รอบหน้า"</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PIPELINE KANBAN ── -->
+<div class="pg" id="pl">
+  <div class="sh"><div class="stag">Pipeline Management</div><h2>Sales Pipeline — Kanban + 12-Week Sprint</h2><p>เป้า 3M THB ใน 12 สัปดาห์แรก · รวม 10M THB ใน 10 เดือน</p></div>
+
+  <div class="pipe-summary">
+    <div class="ps-card"><span class="ps-num" style="color:var(--a)">42</span><span class="ps-lbl">Total Leads</span><div style="font-size:12px;color:var(--t2);margin-top:4px">Active in pipeline</div></div>
+    <div class="ps-card"><span class="ps-num" style="color:#fbbf24">12</span><span class="ps-lbl">Hot Deals</span><div style="font-size:12px;color:var(--t2);margin-top:4px">Proposal stage+</div></div>
+    <div class="ps-card"><span class="ps-num" style="color:#a5b4fc">3.8M</span><span class="ps-lbl">Pipeline Value</span><div style="font-size:12px;color:var(--t2);margin-top:4px">Weighted forecast</div></div>
+    <div class="ps-card"><span class="ps-num" style="color:var(--a)">8</span><span class="ps-lbl">Closed Q1</span><div style="font-size:12px;color:var(--t2);margin-top:4px">This quarter</div></div>
+  </div>
+
+  <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">Kanban Deal Board</h2></div>
+  <div class="kanban-wrap">
+    <div class="kanban">
+      <div class="k-col">
+        <div class="k-hdr" style="background:rgba(99,102,241,.12);color:#a5b4fc;border-color:rgba(99,102,241,.3)">🔍 Lead Qualified<div style="font-size:11px;font-weight:400;margin-top:2px">Assessment done</div></div>
+        <div class="k-body">
+          <div class="k-deal"><div class="k-dname">โรงงาน Packaging ชลบุรี</div><div class="k-dval">120K–150K</div><div class="k-dtag">Air Compressor · ค่าไฟ 280K/เดือน</div><div class="k-dprob" style="background:rgba(99,102,241,.15);color:#a5b4fc">20% prob</div></div>
+          <div class="k-deal"><div class="k-dname">ห้องเย็น Logistics อยุธยา</div><div class="k-dval">120K+</div><div class="k-dtag">Cold Storage · ค่าไฟ 350K/เดือน</div><div class="k-dprob" style="background:rgba(99,102,241,.15);color:#a5b4fc">25% prob</div></div>
+          <div class="k-deal"><div class="k-dname">โรงงาน F&B สมุทรสาคร</div><div class="k-dval">120K</div><div class="k-dtag">Freemium Upgrade · AIoT lead</div><div class="k-dprob" style="background:rgba(99,102,241,.15);color:#a5b4fc">30% prob</div></div>
+        </div>
+      </div>
+      <div class="k-col">
+        <div class="k-hdr" style="background:rgba(245,158,11,.1);color:var(--a2);border-color:rgba(245,158,11,.3)">🖥️ Demo / Site Visit<div style="font-size:11px;font-weight:400;margin-top:2px">Presenting to Owner</div></div>
+        <div class="k-body">
+          <div class="k-deal"><div class="k-dname">โรงพยาบาล Private นนทบุรี</div><div class="k-dval">500K/ปี</div><div class="k-dtag">NGR AIoT · Chiller Plant</div><div class="k-dprob" style="background:rgba(245,158,11,.14);color:var(--a2)">40% prob</div></div>
+          <div class="k-deal"><div class="k-dname">โรงงาน Auto Parts ระยอง</div><div class="k-dval">150K</div><div class="k-dtag">Smart Value · CBAM export</div><div class="k-dprob" style="background:rgba(245,158,11,.14);color:var(--a2)">45% prob</div></div>
+        </div>
+      </div>
+      <div class="k-col">
+        <div class="k-hdr" style="background:rgba(6,182,212,.1);color:#67e8f9;border-color:rgba(6,182,212,.3)">📋 Proposal Sent<div style="font-size:11px;font-weight:400;margin-top:2px">Negotiation phase</div></div>
+        <div class="k-body">
+          <div class="k-deal"><div class="k-dname">โรงงาน Plastic ปทุมธานี</div><div class="k-dval">120K</div><div class="k-dtag">Smart Value · DEDE subsidy</div><div class="k-dprob" style="background:rgba(6,182,212,.14);color:#67e8f9">55% prob</div></div>
+          <div class="k-deal"><div class="k-dname">Group Textile 3 โรงงาน</div><div class="k-dval">700K+/ปี</div><div class="k-dtag">NGR EMOS · Multi-site</div><div class="k-dprob" style="background:rgba(6,182,212,.14);color:#67e8f9">50% prob</div></div>
+          <div class="k-deal"><div class="k-dname">Freemium → AIoT Batch</div><div class="k-dval">350K/ปี</div><div class="k-dtag">NGR AIoT SaaS · 5 ราย</div><div class="k-dprob" style="background:rgba(6,182,212,.14);color:#67e8f9">60% prob</div></div>
+        </div>
+      </div>
+      <div class="k-col">
+        <div class="k-hdr" style="background:rgba(0,212,170,.1);color:var(--a);border-color:rgba(0,212,170,.3)">🔥 Closing<div style="font-size:11px;font-weight:400;margin-top:2px">Contract review</div></div>
+        <div class="k-body">
+          <div class="k-deal"><div class="k-dname">Cold Storage Group ภาคกลาง</div><div class="k-dval">280K</div><div class="k-dtag">2× Smart Value · Peer ref done</div><div class="k-dprob" style="background:rgba(0,212,170,.14);color:var(--a)">75% prob</div></div>
+          <div class="k-deal"><div class="k-dname">โรงพยาบาล Private กทม.</div><div class="k-dval">500K/ปี</div><div class="k-dtag">NGR AIoT · DEDE paperwork</div><div class="k-dprob" style="background:rgba(0,212,170,.14);color:var(--a)">80% prob</div></div>
+        </div>
+      </div>
+      <div class="k-col">
+        <div class="k-hdr" style="background:rgba(0,212,170,.15);color:var(--a);border-color:var(--a)">✅ Won Q1<div style="font-size:11px;font-weight:400;margin-top:2px">Closed this quarter</div></div>
+        <div class="k-body">
+          <div class="k-deal" style="border-color:rgba(0,212,170,.3)"><div class="k-dname">โรงงาน Metal ชลบุรี</div><div class="k-dval">120K ✓</div><div class="k-dtag">Smart Value · Deploy W3</div><div class="k-dprob" style="background:rgba(0,212,170,.2);color:var(--a)">Closed ✓</div></div>
+          <div class="k-deal" style="border-color:rgba(0,212,170,.3)"><div class="k-dname">โรงพยาบาล เชียงใหม่</div><div class="k-dval">500K/ปี ✓</div><div class="k-dtag">NGR AIoT · Chiller</div><div class="k-dprob" style="background:rgba(0,212,170,.2);color:var(--a)">Closed ✓</div></div>
+          <div class="k-deal" style="border-color:rgba(0,212,170,.3)"><div class="k-dname">Freemium Upgrade Batch 1</div><div class="k-dval">3×350K ✓</div><div class="k-dtag">NGR AIoT · 3 ราย</div><div class="k-dprob" style="background:rgba(0,212,170,.2);color:var(--a)">Closed ✓</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">12-Week Sprint Timeline</h2></div>
+  <div class="tl">
+    <div class="tli"><div class="tld">W1</div><div><div class="tlw">Week 1–2 · Load Pipeline</div><div class="tlt">Launch ทุก Channel พร้อมกัน + ยิง Freemium blast</div><div class="tltags"><span class="tt">Freemium blast 350 ราย</span><span class="tt">Facebook Ads เปิดตัว</span><span class="tt">LINE Assessment live</span><span class="tt ttg">Video Testimonial 3 clips</span><span class="tt">CRM + Lead Scoring</span></div></div></div>
+    <div class="tli"><div class="tld">W3</div><div><div class="tlw">Week 3–4 · Qualify &amp; Book</div><div class="tlt">คัดกรอง Tier 1 + นัดพบ Owner เท่านั้น</div><div class="tltags"><span class="tt">60+ outbound calls/week</span><span class="tt ttg">Webinar #1: Peak Demand ลดได้ยังไง</span><span class="tt">เป้า: 20 demos booked</span><span class="tt ttr">Manufacturing Expo prep (มิ.ย. 69 ไบเทค)</span></div></div></div>
+    <div class="tli"><div class="tld">W5</div><div><div class="tlw">Week 5–7 · Demo &amp; Site Assessment</div><div class="tlt">Site Visit + ออก Assessment Report ทุกครั้ง</div><div class="tltags"><span class="tt">Sales A: Enterprise/Hospital</span><span class="tt">Sales B: ColdStorage+Compressor</span><span class="tt ttg">Webinar #2: CBAM 2026</span><span class="tt ttr">5–8 Site Assessments จริง</span></div></div></div>
+    <div class="tli"><div class="tld">W9</div><div><div class="tlw">Week 9–10 · Close Push</div><div class="tlt">Follow-up รายวัน + Peer Reference + DEDE paperwork</div><div class="tltags"><span class="tt ttr">Follow-up ทุก hot deal ทุกวัน</span><span class="tt ttg">ช่วย DEDE + SME D Bank docs</span><span class="tt">Peer Reference calls</span><span class="tt">เป้า: 8–10 closed</span></div></div></div>
+    <div class="tli"><div class="tld">W11</div><div><div class="tlw">Week 11–12 · Final Close + Case Study</div><div class="tlt">ปิดครบเป้า + สร้าง Case Study ใหม่ทันที</div><div class="tltags"><span class="tt ttr">เป้ารวม ≥25 deals = 3M THB ✓</span><span class="tt ttg">Case study 2–3 ชิ้นใหม่</span><span class="tt">Pipeline review Month 4–10</span><span class="tt">Upsell AIoT SaaS</span></div></div></div>
+  </div>
+  <div class="div"></div>
+  <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">Revenue Math — เส้นทางสู่ 10M THB</h2></div>
+  <div class="krow">
+    <div class="kc"><span class="knum">&gt;60</span><span class="klbl">Smart Value Deals</span><div class="ktgt">avg 150K = 9M+</div></div>
+    <div class="kc"><span class="knum">~3</span><span class="klbl">NGR EMOS</span><div class="ktgt">700K/ปี = 2.1M ARR</div></div>
+    <div class="kc"><span class="knum">~20</span><span class="klbl">AIoT SaaS Upgrade</span><div class="ktgt">350K/ปี = 7M ARR</div></div>
+    <div class="kc"><span class="knum">1</span><span class="klbl">Mfg Expo มิ.ย.69</span><div class="ktgt">90,000+ คน · ไบเทค</div></div>
+  </div>
+</div>
+
+<!-- ── MARKETING ── -->
+<div class="pg" id="mk">
+  <div class="sh"><div class="stag">Marketing Execution</div><h2>แผน Marketing — Pain-First, Evidence-Based</h2></div>
+  <div class="ib">
+    <h3>📌 หลักการตลาด EMS 10+ ปี</h3>
+    <div class="ii"><div class="innum">1</div><div><strong style="color:var(--t)">Lead with Numbers</strong> — "ลด 15,000 บาท/เดือน" ดีกว่า "AI Anomaly Detection" เสมอ ลูกค้า SME ซื้อผล ไม่ซื้อ technology</div></div>
+    <div class="ii"><div class="innum">2</div><div><strong style="color:var(--t)">Social Proof ในอุตสาหกรรมเดียวกัน</strong> — "โรงงาน Packaging ที่ จ.ชลบุรี ลด 8,000 บาท/เดือน" มีพลัง 10× กว่า testimonial ทั่วไป</div></div>
+    <div class="ii"><div class="innum">3</div><div><strong style="color:var(--t)">Offline + Online = Strategy</strong> — Manufacturing Expo มิ.ย. 69 (90,000+ คน ไบเทค) คือจุดยุทธศาสตร์สำคัญสุด</div></div>
+    <div class="ii"><div class="innum">4</div><div><strong style="color:var(--t)">Regulatory Hook ใช้ได้เสมอ</strong> — CBAM, Climate Act, DEDE, BOI คือ urgency ที่ไม่ต้อง create เอง</div></div>
+  </div>
+  <div class="stack" style="gap:14px;margin-top:16px">
+    <div class="card ca"><div class="ct">📘 Tactic 1: Facebook Ads — Pain-First Creative</div><div class="g2" style="gap:12px;margin-top:8px"><div><div class="lbl">Formula</div><div style="font-size:14px;color:var(--t2);line-height:1.9">🖼️ ภาพ Bill ค่าไฟ + "ลดได้ X,XXX บาท/เดือน"<br>📝 "โรงงาน [industry] จ่ายค่าไฟ X บาท — รู้ไหมว่าประหยัดได้เท่าไหร่?"<br>🎯 CTA: "ตรวจสอบฟรีใน 3 นาที" → LINE OA</div></div><div><div class="lbl">Targeting</div><div style="font-size:14px;color:var(--t2);line-height:1.9">• ผจก.โรงงาน / วิศวกรไฟฟ้า / Gen 2 เจ้าของ SME<br>• Retarget Video &gt;50% + Lookalike<br>• Expected: 60–120 leads/เดือน</div></div></div></div>
+    <div class="card cg"><div class="ct">🏭 Tactic 2: Manufacturing Expo มิ.ย. 69 (ไบเทค บางนา) — จุดยุทธศาสตร์</div><div class="g2" style="gap:12px;margin-top:8px"><div><div class="lbl">Strategic Value</div><div style="font-size:14px;color:var(--t2)">90,000+ นักอุตสาหกรรม · พบ Decision Maker ตัวจริง · Demo Live บูธ · สร้าง pipeline ในงานเดียว</div></div><div><div class="lbl">Booth Strategy</div><div style="font-size:14px;color:var(--t2)">Live Dashboard demo · Free Mini Assessment QR→LINE OA · Case Study pack · ROI Calculator demo</div></div></div></div>
+    <div class="card cp"><div class="ct">📡 Tactic 3: LINE OA Lead Nurturing + Webinar 2×/เดือน</div><div class="g2" style="gap:12px;margin-top:8px"><div><div class="lbl">3-Touch Sequence</div><div style="font-size:14px;color:var(--t2)">T1: Case study industry เดียวกัน<br>T2: "โรงงานแบบคุณประหยัดได้ X%"<br>T3: Assessment link → convert</div></div><div><div class="lbl">Webinar Topics</div><div style="font-size:14px;color:var(--t2)">• Peak Demand ลดได้ยังไง<br>• CBAM 2026 กระทบธุรกิจยังไง<br>• Case Study: ลด 8% ไม่เปลี่ยนเครื่อง</div></div></div></div>
+    <div class="card"><div class="ct">📧 Tactic 4: Freemium Reactivation 3-Touch (0 THB)</div><div style="font-size:14px;color:var(--t2);margin-top:8px;font-style:italic">"ค่าไฟขึ้นอีกแล้ว — ระบบที่คุณใช้อยู่บอกได้ไหมว่าขึ้นเพราะอะไร? ถ้าบอกไม่ได้ คุณกำลังจ่ายแพงแต่ไม่รู้ว่าทำไม"</div></div>
+  </div>
+</div>
+
+<!-- ── BUDGET ── -->
+<div class="pg" id="bg">
+  <div class="sh"><div class="stag">Budget Planner</div><h2>งบประมาณ Marketing — ปรับได้ตามสถานการณ์</h2></div>
+  <div class="lbl">เลือก Preset:</div>
+  <div class="prow">
+    <button class="pbtn sel" id="p-lean" onclick="pre('lean')">🟢 Lean (30K)</button>
+    <button class="pbtn" id="p-standard" onclick="pre('standard')">🟡 Standard (50K)</button>
+    <button class="pbtn" id="p-growth" onclick="pre('growth')">🔵 Growth (80K)</button>
+  </div>
+  <div class="slr"><span class="sll">📘 Facebook Ads</span><div style="flex:1"><input type="range" id="sl-fb" min="0" max="40000" step="1000" value="15000" oninput="upd()"></div><span class="slval" id="v-fb">15,000 ฿</span></div>
+  <div class="slr"><span class="sll">🎥 Referral + Video</span><div style="flex:1"><input type="range" id="sl-ref" min="0" max="30000" step="1000" value="10000" oninput="upd()"></div><span class="slval" id="v-ref">10,000 ฿</span></div>
+  <div class="slr"><span class="sll">📡 Webinar + Boost</span><div style="flex:1"><input type="range" id="sl-web" min="0" max="20000" step="1000" value="5000" oninput="upd()"></div><span class="slval" id="v-web">5,000 ฿</span></div>
+  <div class="slr"><span class="sll">🏭 Manufacturing Expo</span><div style="flex:1"><input type="range" id="sl-ev" min="0" max="80000" step="2000" value="0" oninput="upd()"></div><span class="slval" id="v-ev">0 ฿</span></div>
+  <div class="slr"><span class="sll">📩 LINE OA Tools</span><div style="flex:1"><input type="range" id="sl-em" min="0" max="15000" step="500" value="0" oninput="upd()"></div><span class="slval" id="v-em">0 ฿</span></div>
+  <div class="slr"><span class="sll">🎨 Content/Creative</span><div style="flex:1"><input type="range" id="sl-co" min="0" max="20000" step="1000" value="0" oninput="upd()"></div><span class="slval" id="v-co">0 ฿</span></div>
+  <div class="balloc" id="ba"></div>
+  <div class="bleg">
+    <div class="bli"><div class="bdt" style="background:#00d4aa"></div>Facebook</div>
+    <div class="bli"><div class="bdt" style="background:#f59e0b"></div>Referral</div>
+    <div class="bli"><div class="bdt" style="background:#6366f1"></div>Webinar</div>
+    <div class="bli"><div class="bdt" style="background:#06b6d4"></div>Expo</div>
+    <div class="bli"><div class="bdt" style="background:#ec4899"></div>LINE</div>
+    <div class="bli"><div class="bdt" style="background:#84cc16"></div>Content</div>
+  </div>
+  <div class="btbar"><div><div style="font-size:13.5px;color:var(--t2)">งบรวม</div><div class="bttotal ok" id="bt">30,000 ฿</div></div><div id="bs" style="font-size:13.5px"></div></div>
+  <div class="best" id="be"></div>
+  <div class="div"></div>
+  <div class="g3">
+    <div class="card"><div class="ct" style="color:var(--a)">🟢 Lean — 30K THB</div><div class="cb" style="font-size:14px;line-height:1.9">FB: 15K · Referral: 10K · Webinar: 5K<br>Leads: 40–70 · Deals: 2–4 · Rev: 240K–480K</div></div>
+    <div class="card cg"><div class="ct" style="color:var(--a2)">🟡 Standard — 50K THB</div><div class="cb" style="font-size:14px;line-height:1.9">FB: 25K · Referral: 12K · Web: 6K · Content: 7K<br>Leads: 90–140 · Deals: 5–9 · Rev: 600K–1.1M</div></div>
+    <div class="card cp"><div class="ct" style="color:#a5b4fc">🔵 Growth — 80K THB</div><div class="cb" style="font-size:14px;line-height:1.9">FB: 30K · Expo: 20K · Referral: 15K · Content: 10K<br>Leads: 160–260 · Deals: 9–16 · Rev: 1.1M–2M</div></div>
+  </div>
+</div>
+
+<!-- ── TEAM ── -->
+<div class="pg" id="tm">
+  <div class="sh"><div class="stag">Team Execution</div><h2>บทบาทและ KPI ทีม 7 คน</h2><p>ทุกคนรู้ว่าต้องทำอะไรทุกวัน — ไม่มีงานซ้ำซ้อน</p></div>
+  <div class="rg">
+    <div class="rc"><div class="rh" style="background:rgba(0,212,170,.08);color:var(--a)">👔 Sales A — Enterprise</div><div class="rb"><ul><li>โรงพยาบาล + CBAM exports</li><li>NGR EMOS + AIoT ≥500K</li><li>3 calls + 1 site visit/วัน</li><li>Owner access เสมอ</li></ul></div><div class="rk">KPI: <strong>2 proposals/สัปดาห์ · 1 Assessment/เดือน</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(0,212,170,.08);color:var(--a)">👔 Sales B — Smart Value Closer</div><div class="rb"><ul><li>Cold Storage + Air Compressor</li><li>Smart Value 120K–250K</li><li>5 outbound + 2 demos/วัน</li><li>ปิดเร็ว cycle ≤8 สัปดาห์</li></ul></div><div class="rk">KPI: <strong>5 meetings/สัปดาห์ · 1+ close/สัปดาห์</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(0,212,170,.08);color:var(--a)">👔 Sales C — Freemium Upsell</div><div class="rb"><ul><li>Freemium 350 ราย</li><li>AIoT SaaS upgrade</li><li>10 LINE follow-ups/วัน</li><li>Online demo เป็นหลัก</li></ul></div><div class="rk">KPI: <strong>10 nurtured/สัปดาห์ · 2 proposals</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(245,158,11,.1);color:var(--a2)">📣 Marketing Lead</div><div class="rb"><ul><li>Facebook Ads + optimize</li><li>Case study + content</li><li>LINE OA + Webinar</li><li>Manufacturing Expo 2026</li></ul></div><div class="rk">KPI: <strong>2 posts/week · 1 webinar/เดือน · 50+ leads</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(99,102,241,.1);color:#a5b4fc">🔧 Asst A — Lead Gen</div><div class="rb"><ul><li>Lead scraping + qualify</li><li>CRM data entry</li><li>Research ก่อน Sales โทร</li></ul></div><div class="rk">KPI: <strong>50 new qualified leads/สัปดาห์</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(99,102,241,.1);color:#a5b4fc">📄 Asst B — Proposals</div><div class="rb"><ul><li>Quotation + Contract</li><li>Scheduling นัดหมาย</li><li>DEDE + SME D Bank docs</li></ul></div><div class="rk">KPI: <strong>Proposal turnaround &lt;24 ชม.</strong></div></div>
+    <div class="rc"><div class="rh" style="background:rgba(99,102,241,.1);color:#a5b4fc">📊 Asst C — Customer Success</div><div class="rb"><ul><li>Monitor active clients</li><li>Insight Report รายเดือน</li><li>LINE support + upsell signal</li></ul></div><div class="rk">KPI: <strong>Report 100% on-time · Churn = 0</strong></div></div>
+  </div>
+  <div class="div"></div>
+  <div class="g3">
+    <div class="card"><div class="ct">📅 จันทร์ 9:00 — Pipeline Review</div><div class="cb" style="font-size:14px">ทุกคน 30 นาที — deal status, assign hot leads, priority สัปดาห์นี้</div></div>
+    <div class="card"><div class="ct">📅 พุธ 14:00 — Marketing Sync</div><div class="cb" style="font-size:14px">Marketing + Asst A — review leads จาก ads, ปรับ creative, content plan</div></div>
+    <div class="card"><div class="ct">📅 ศุกร์ 16:00 — Forecast</div><div class="cb" style="font-size:14px">Sales 3 คน — deals ที่คาดปิดสัปดาห์หน้า, blockers, support ที่ต้องการ</div></div>
+  </div>
+  <div class="hl hlg" style="margin-top:18px"><strong>Incentive:</strong> Asst A: 500 THB/meeting ที่ Sales ยืนยัน + 1,000 THB/deal ที่ปิดได้จาก Lead ที่ผ่าน A (หลังทดลอง 60 วัน)</div>
+  <div class="foot">
+    <div><div class="fb3">🏥 หมอโรงงาน GTM Playbook v4 Final</div><div class="ft">Energy Response Co., Ltd. · Smart Value · NGR AIoT · NGR EMOS (powered by METRON) · March 2026</div></div>
+    <div class="ft">Target: 10M THB / 10 months · Team: 7 คน · Budget: 30K–80K/เดือน</div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ── NAVIGATION ── */
+function go(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(a=>a.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+  document.querySelector('.wrap').scrollTop=0;
+}
+
+/* ── TABS — visibility pattern prevents re-select bug ── */
+function tab(group,id,btn){
+  const sec=btn.closest('.pg');
+  sec.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  sec.querySelectorAll('.tb2').forEach(b=>b.classList.remove('on'));
+  const target=document.getElementById(group+'-'+id);
+  void target.offsetHeight;
+  target.classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ── CHECKLIST ── */
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('ci')){
+    const c=e.target.dataset.checked==='true';
+    e.target.dataset.checked=(!c).toString();
+    e.target.style.background=!c?'rgba(0,212,170,.2)':'';
+    e.target.style.borderColor=!c?'var(--a)':'rgba(0,212,170,.3)';
+    e.target.textContent=!c?'✓':'';
+    e.target.style.color='var(--a)';
+  }
+});
+
+/* ── COMPETITOR ACCORDION ── */
+function toggleComp(hdr){
+  const body=hdr.nextElementSibling;
+  const arrow=hdr.querySelector('.comp-arrow');
+  const wasOpen=body.classList.contains('open');
+  document.querySelectorAll('.comp-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.comp-hdr').forEach(h=>{h.classList.remove('open');h.querySelector('.comp-arrow').classList.remove('open');});
+  if(!wasOpen){body.classList.add('open');hdr.classList.add('open');arrow.classList.add('open');}
+}
+
+/* ── BUDGET CALCULATOR ── */
+const SLi=['sl-fb','sl-ref','sl-web','sl-ev','sl-em','sl-co'];
+const VLi=['v-fb','v-ref','v-web','v-ev','v-em','v-co'];
+const CLi=['#00d4aa','#f59e0b','#6366f1','#06b6d4','#ec4899','#84cc16'];
+const fmt=n=>n.toLocaleString('th-TH')+' ฿';
+function upd(){
+  const v=SLi.map(id=>parseInt(document.getElementById(id).value));
+  VLi.forEach((vid,i)=>document.getElementById(vid).textContent=fmt(v[i]));
+  const t=v.reduce((a,b)=>a+b,0);
+  const el=document.getElementById('bt');
+  el.textContent=fmt(t);
+  el.className='bttotal '+(t>80000?'ov':'ok');
+  const s=document.getElementById('bs');
+  if(t<=30000) s.innerHTML='🟢 <span style="color:#4ade80">Lean Plan</span>';
+  else if(t<=50000) s.innerHTML='🟡 <span style="color:#fbbf24">Standard Plan</span>';
+  else if(t<=80000) s.innerHTML='🔵 <span style="color:#818cf8">Growth Plan</span>';
+  else s.innerHTML='🔴 <span style="color:#f87171">เกิน Growth Plan</span>';
+  const ba=document.getElementById('ba');
+  ba.innerHTML=v.map((vi,i)=>!t||!vi?'':`<div class="bseg" style="width:${vi/t*100}%;background:${CLi[i]}"></div>`).join('');
+  const l=Math.round(t/500+35),d=Math.round(l*.05),r=d*150000;
+  document.getElementById('be').innerHTML=`📊 ประมาณการจากงบ ${fmt(t)}/เดือน: Leads ~${l}–${l+30} · Deals ~${d}–${d+3} · Revenue ~<strong style="color:var(--a)">${(r/1e6).toFixed(1)}M–${((r+450000)/1e6).toFixed(1)}M THB</strong>`;
+}
+function pre(n){
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('p-'+n).classList.add('sel');
+  const p={lean:[15000,10000,5000,0,0,0],standard:[25000,12000,6000,0,0,7000],growth:[30000,15000,5000,20000,0,10000]};
+  p[n].forEach((vi,i)=>document.getElementById(SLi[i]).value=vi);
+  upd();
+}
+upd();
+
+/* ── PERSONA SELECTOR ── */
+function setPer(name){
+  document.querySelectorAll('.persona-script').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.pbtn2').forEach(b=>b.classList.remove('sel','sel-gold','sel-purple'));
+  document.getElementById('ps-'+name).classList.add('on');
+  const btn=document.getElementById('pb-'+name);
+  if(name==='owner'||name==='gen2') btn.classList.add('sel');
+  else if(name==='plant') btn.classList.add('sel-purple');
+  else btn.classList.add('sel-gold');
+}
+
+/* ── INDUSTRY MICRO-SCRIPTS ── */
+function selInd(el){
+  document.querySelectorAll('.ind-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── OBJECTION PERSONA ── */
+function setObj(id,btn){
+  document.querySelectorAll('.obj-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.obj-pb').forEach(b=>b.classList.remove('on'));
+  void document.getElementById('op-'+id).offsetHeight;
+  document.getElementById('op-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ── ROI CALCULATOR ── */
+function calcROI(){
+  const bill=parseFloat(document.getElementById('roi-bill').value)||0;
+  const savPct=parseFloat(document.getElementById('roi-ind').value)||3.5;
+  const price=parseFloat(document.getElementById('roi-price').value)||120000;
+  const dede=parseFloat(document.getElementById('roi-dede').value)||0;
+  const netPrice=price*(1-dede/100);
+  const savMonth=bill*savPct/100;
+  const savYear=savMonth*12;
+  const payback=savMonth>0?netPrice/savMonth:0;
+  document.getElementById('roi-results').innerHTML=`
+    <div class="roi-rc green"><span class="roi-num g">${fmt(Math.round(savMonth))}</span><span class="roi-rlbl">ประหยัด/เดือน (${savPct}%)</span></div>
+    <div class="roi-rc gold"><span class="roi-num a">${fmt(Math.round(savYear))}</span><span class="roi-rlbl">ประหยัด/ปี</span></div>
+    <div class="roi-rc purple"><span class="roi-num p">${payback<=0?'—':payback.toFixed(1)+' เดือน'}</span><span class="roi-rlbl">คืนทุน (หลัง DEDE ${fmt(Math.round(netPrice))})</span></div>`;
+  document.getElementById('roi-base-explain').innerHTML=`
+    <strong style="color:var(--a)">📐 IPMVP Baseline Logic:</strong> เก็บข้อมูล 3 เดือนแรก → สร้าง Energy Baseline (IPMVP standard) → เดือน 4+ เปรียบ Actual vs Baseline ทุกวัน<br>
+    Savings = (Baseline − Actual) × อัตราค่าไฟ → verified ได้ audit-ready ไม่ใช่ estimate ลอยๆ<br>
+    <span style="color:var(--t3);font-size:11.5px">*ผลลัพธ์จริงขึ้นกับ Baseline ก่อนติดตั้งและ behavior ทีมปฏิบัติงาน</span>`;
+}
+calcROI();
+</script>
+</body>
+</html>
